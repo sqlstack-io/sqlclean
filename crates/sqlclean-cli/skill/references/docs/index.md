@@ -2,7 +2,7 @@
 
 # Introduction
 
-> Clean SQL, every time. Fast linting, safe fixes and one canonical format.
+> Catch SQL that looks right but isn't. Fast linting, safe fixes and one canonical format.
 
 Online: https://sqlclean.io/docs/
 

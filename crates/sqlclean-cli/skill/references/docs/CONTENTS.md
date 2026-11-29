@@ -6,7 +6,7 @@ Bundled copies of every page on the SQLClean documentation site, matching the in
 
 ## Getting Started
 
-- [Introduction](index.md) (`index`) - Clean SQL, every time. Fast linting, safe fixes and one canonical format.
+- [Introduction](index.md) (`index`) - Catch SQL that looks right but isn't. Fast linting, safe fixes and one canonical format.
 - [Quickstart](quickstart.md) (`quickstart`) - Install SQLClean, then check, fix and format your first SQL file.
 
 ## Concepts
