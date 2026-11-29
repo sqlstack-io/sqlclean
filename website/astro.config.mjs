@@ -1,13 +1,31 @@
+import { createHash } from 'node:crypto';
+import { readFile, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLlmsTxt from 'starlight-llms-txt';
 import { sqlcleanDark, sqlcleanLight } from './src/code-themes.mjs';
 import { redirects, sidebar } from './src/navigation.mjs';
 
+// The homepage links public/styles.css, which keeps its name; a version from its content makes
+// browsers fetch it again whenever it changes.
+const versionHomepageStyles = {
+	name: 'version-homepage-styles',
+	hooks: {
+		'astro:build:done': async ({ dir }) => {
+			const version = createHash('sha256').update(await readFile(new URL('styles.css', dir))).digest('hex').slice(0, 8);
+			const page = new URL('index.html', dir);
+			const html = await readFile(page, 'utf8');
+			if (!html.includes('href="styles.css"')) throw new Error('index.html no longer links href="styles.css"');
+			await writeFile(page, html.replace('href="styles.css"', `href="/styles.css?v=${version}"`));
+		},
+	},
+};
+
 export default defineConfig({
 	site: 'https://sqlclean.io',
 	redirects,
 	integrations: [
+		versionHomepageStyles,
 		starlight({
 			title: 'SQLClean',
 			description: 'Fast SQL linting, safe fixes and one canonical format.',

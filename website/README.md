@@ -5,6 +5,8 @@ The SQLClean website: the homepage at `/` and the documentation at `/docs/`, bui
 
 - `public/index.html` and `public/styles.css`: the homepage, plain static HTML and CSS. Its terminal
   examples are real `sqlclean` output from small example projects, trimmed to the relevant lines.
+  The build versions the homepage's `styles.css` link by its content, so a changed stylesheet is
+  never served from a stale cache.
 - `src/content/docs/docs/`: the documentation pages (MDX). `src/sidebar.json` holds the sidebar
   and `src/navigation.mjs` the redirects. `STYLE.md` is the style guide for these pages.
 - `src/components/`: the page layout, header and page title, replacing Starlight's defaults.
