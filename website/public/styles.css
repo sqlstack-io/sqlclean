@@ -277,11 +277,12 @@ pre {
 
 .hero h1 {
 	margin: 0;
-	max-width: 14ch;
-	font-size: clamp(44px, 7vw, 76px);
+	max-width: 16ch;
+	font-size: clamp(40px, 5.6vw, 64px);
 	font-weight: 700;
-	line-height: 1.02;
+	line-height: 1.04;
 	letter-spacing: -0.035em;
+	text-wrap: balance;
 }
 
 .tagline {
