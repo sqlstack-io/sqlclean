@@ -1,6 +1,6 @@
 //! Join conditions that only compare plain operands.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use crate::models::DialectFacts;
 

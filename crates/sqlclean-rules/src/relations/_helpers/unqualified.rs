@@ -1,7 +1,7 @@
 //! Unqualified references that name no single relation's column.
 
-use sqlquack_syntax::expressions::names::models::Column;
-use sqlquack_syntax::expressions::queries::models::Select;
+use sqlbabel_syntax::expressions::names::models::Column;
+use sqlbabel_syntax::expressions::queries::models::Select;
 
 use crate::models::RuleInput;
 use crate::trees::main::join_chains::join_chains;

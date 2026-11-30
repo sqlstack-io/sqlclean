@@ -1,10 +1,10 @@
-//! CTE macro placeholders, which SQLQuack does not parse, taken out before layout and put back after.
+//! CTE macro placeholders, which SQLBabel does not parse, taken out before layout and put back after.
 
 use std::collections::BTreeSet;
 
-use sqlquack_syntax::Dialect;
-use sqlquack_syntax::tokens::models::TokenType;
-use sqlquack_tokenize::{LosslessToken, TokenKind};
+use sqlbabel_syntax::Dialect;
+use sqlbabel_syntax::tokens::models::TokenType;
+use sqlbabel_tokenize::{LosslessToken, TokenKind};
 
 use crate::constants::INTERPOLATION_PLACEHOLDER_PREFIX;
 
@@ -39,7 +39,7 @@ pub(super) fn take_out_cte_macros(
     if !sql.contains(INTERPOLATION_PLACEHOLDER_PREFIX) {
         return Ok(None);
     }
-    let Ok(tokens) = sqlquack_parse::tokenize(sql, dialect) else {
+    let Ok(tokens) = sqlbabel_parse::tokenize(sql, dialect) else {
         return Ok(None);
     };
     let significant: Vec<usize> = (0..tokens.len())
@@ -110,7 +110,7 @@ pub(super) fn take_out_cte_macros(
 impl WithoutCteMacros {
     /// Put the placeholders back into `formatted`, the laid-out stripped SQL, each on its own line.
     pub(super) fn put_back(&self, formatted: &str, dialect: Dialect) -> Result<String, String> {
-        let tokens = sqlquack_parse::tokenize(formatted, dialect)
+        let tokens = sqlbabel_parse::tokenize(formatted, dialect)
             .map_err(|_| RESTORE_FAILURE.to_string())?;
         let significant: Vec<usize> = (0..tokens.len())
             .filter(|&index| matches!(tokens[index].kind, TokenKind::Significant(_)))
@@ -170,7 +170,7 @@ pub(super) struct WrappedQueryPlaceholders {
     original: Vec<(bool, String)>,
 }
 
-/// Write `SELECT ` before each placeholder that is the whole query in `AS (<placeholder>)`, such as a CTE whose body a macro writes, which SQLQuack cannot parse as a query; `None` when there are none.
+/// Write `SELECT ` before each placeholder that is the whole query in `AS (<placeholder>)`, such as a CTE whose body a macro writes, which SQLBabel cannot parse as a query; `None` when there are none.
 pub(super) fn wrap_query_placeholders(
     sql: &str,
     dialect: Dialect,
@@ -178,7 +178,7 @@ pub(super) fn wrap_query_placeholders(
     if !sql.contains(INTERPOLATION_PLACEHOLDER_PREFIX) {
         return None;
     }
-    let Ok(tokens) = sqlquack_parse::tokenize(sql, dialect) else {
+    let Ok(tokens) = sqlbabel_parse::tokenize(sql, dialect) else {
         return None;
     };
     let significant: Vec<&LosslessToken> = tokens
@@ -220,7 +220,7 @@ pub(super) fn wrap_query_placeholders(
 impl WrappedQueryPlaceholders {
     /// Take the `SELECT` written before each wrapped placeholder back out of `formatted`.
     pub(super) fn restore(&self, formatted: &str, dialect: Dialect) -> Result<String, String> {
-        let tokens = sqlquack_parse::tokenize(formatted, dialect)
+        let tokens = sqlbabel_parse::tokenize(formatted, dialect)
             .map_err(|_| RESTORE_FAILURE.to_string())?;
         let significant: Vec<&LosslessToken> = tokens
             .iter()
@@ -254,7 +254,7 @@ fn restored_with_tokens(
     dialect: Dialect,
 ) -> Result<String, String> {
     let restored_tokens =
-        sqlquack_parse::tokenize(&restored, dialect).map_err(|_| RESTORE_FAILURE.to_string())?;
+        sqlbabel_parse::tokenize(&restored, dialect).map_err(|_| RESTORE_FAILURE.to_string())?;
     let restored_texts = token_texts(&restored, &restored_tokens);
     let same_tokens = restored_texts.len() == original.len()
         && restored_texts.iter().zip(original).all(

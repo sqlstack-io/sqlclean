@@ -1,6 +1,6 @@
 //! `unaliased_calculations`: SQLCLEAN022's outputs without a stable name.
 
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::models::{RuleFinding, RuleInput};
 use crate::selects::_helpers::unnamed_items::{column_aliased_body, unnamed_items};

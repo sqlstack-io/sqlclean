@@ -1734,7 +1734,7 @@ fn given_ceremonial_select_context_when_linting_terminal_shape_then_rule_035_all
 }
 
 #[test]
-#[ignore = "lint is unavailable for tsql until SQLQuack parses it"]
+#[ignore = "lint is unavailable for tsql until SQLBabel parses it"]
 fn given_tsql_bare_union_when_linting_then_diagnostic_has_no_invalid_fix() -> Result<(), String> {
     let test_cases = [test_types::DialectLintRuleTestCase {
         description: "T-SQL bare UNION is diagnosed without an invalid fix",
@@ -1835,9 +1835,9 @@ fn given_unknown_rule_when_linting_then_request_is_rejected() -> Result<(), Stri
     Ok(())
 }
 
-/// SQLQuack builds each dialect only with its feature, so every dialect the configuration page names is checked, formatted and fingerprinted as it says, and never refused as not built.
+/// SQLBabel builds each dialect only with its feature, so every dialect the configuration page names is checked, formatted and fingerprinted as it says, and never refused as not built.
 #[test]
-fn given_each_documented_dialect_when_reading_sql_then_sqlquack_was_built_for_it()
+fn given_each_documented_dialect_when_reading_sql_then_sqlbabel_was_built_for_it()
 -> Result<(), String> {
     let sql = "select a from t where a = 1";
     let test_cases = [

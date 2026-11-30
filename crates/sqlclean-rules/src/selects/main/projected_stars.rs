@@ -1,7 +1,7 @@
 //! `projected_stars`: SQLCLEAN021's uncontrolled select lists.
 
-use sqlquack_syntax::expressions::queries::models::Select;
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::queries::models::Select;
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::models::{RuleFinding, RuleInput};
 use crate::selects::_helpers::star_exemptions::exempt_stars;

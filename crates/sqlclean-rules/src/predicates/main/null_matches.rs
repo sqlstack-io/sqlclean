@@ -1,7 +1,7 @@
 //! `null_matches`: SQLCLEAN047's matches against NULL.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::tokens::models::Span;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::tokens::models::Span;
 
 use crate::models::{RuleFinding, RuleInput};
 use crate::trees::main::statement_nodes::statement_nodes;

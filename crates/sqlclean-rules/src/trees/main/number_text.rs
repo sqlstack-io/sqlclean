@@ -1,7 +1,7 @@
 //! `number_text`: a number literal's text.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::names::models::Literal;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::names::models::Literal;
 
 /// The text of `expression` when it is a number literal alone.
 pub(crate) fn number_text(expression: &Expression) -> Option<&str> {

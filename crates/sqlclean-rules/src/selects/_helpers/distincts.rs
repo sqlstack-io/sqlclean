@@ -1,8 +1,8 @@
 //! DISTINCT written before parentheses.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::queries::models::Select;
-use sqlquack_syntax::tokens::models::Span;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::queries::models::Select;
+use sqlbabel_syntax::tokens::models::Span;
 
 use crate::models::{Replacement, RuleEdit, RuleFinding};
 

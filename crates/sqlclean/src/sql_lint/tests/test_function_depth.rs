@@ -1,6 +1,6 @@
 use serde_json::{Value, json};
 
-use sqlquack_parse::parsing::constants::CALL_DEPTH_CEILING_NOTE;
+use sqlbabel_parse::parsing::constants::CALL_DEPTH_CEILING_NOTE;
 
 use crate::sql_lint::main::engine::lint_json;
 use crate::sql_lint::main::formatter::format_json;

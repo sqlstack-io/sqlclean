@@ -1,7 +1,7 @@
 //! `constant_predicates`: SQLCLEAN014's comparisons of one constant with itself.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::names::models::Literal;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::names::models::Literal;
 
 use crate::models::{RuleFinding, RuleInput};
 use crate::trees::main::statement_nodes::statement_nodes;

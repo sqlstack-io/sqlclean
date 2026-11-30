@@ -1,7 +1,7 @@
 //! Which rows LIMIT and OFFSET select.
 
-use sqlquack_syntax::tokens::models::Span;
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::tokens::models::Span;
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::clauses::_helpers::orders::query_order;
 use crate::trees::main::number_text::number_text;

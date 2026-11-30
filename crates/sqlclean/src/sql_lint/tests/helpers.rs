@@ -1,5 +1,5 @@
 use serde_json::{Map, Value, json};
-use sqlquack_fingerprint::{FingerprintDialect, canonical_tokens};
+use sqlbabel_fingerprint::{FingerprintDialect, canonical_tokens};
 
 use crate::sql_lint::_helpers::formatter::format_requests;
 use crate::sql_lint::main::engine::lint_json;
@@ -69,12 +69,12 @@ fn diagnostic_values(response: &str) -> Result<Vec<Value>, String> {
         .ok_or_else(|| "diagnostics should be an array".to_string())
 }
 
-/// Corpus queries SQLQuack's formatter lays out or refuses differently from SQLClean's Polyglot layout, each with its reason.
-const SQLQUACK_DEPARTURES: &str = include_str!("fixtures/sqlquack_departures.json");
+/// Corpus queries SQLBabel's formatter lays out or refuses differently from SQLClean's Polyglot layout, each with its reason.
+const SQLBABEL_DEPARTURES: &str = include_str!("fixtures/sqlbabel_departures.json");
 
-/// The expected layout of a corpus `entry`: SQLQuack's named departure when it has one, else the recorded layout.
+/// The expected layout of a corpus `entry`: SQLBabel's named departure when it has one, else the recorded layout.
 fn expected_layout(entry: &Value) -> Value {
-    let departures: Vec<Value> = serde_json::from_str(SQLQUACK_DEPARTURES).unwrap_or_default();
+    let departures: Vec<Value> = serde_json::from_str(SQLBABEL_DEPARTURES).unwrap_or_default();
     departures
         .into_iter()
         .find(|departure| {

@@ -1,8 +1,8 @@
 //! Queries written in parentheses as relations.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::queries::models::{JoinKind, Select};
-use sqlquack_syntax::tokens::models::Span;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::queries::models::{JoinKind, Select};
+use sqlbabel_syntax::tokens::models::Span;
 
 use crate::trees::main::unwrapped::unwrapped;
 

@@ -1,6 +1,6 @@
 //! `placed_queries`: the queries written as steps of a statement rather than inside an expression.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use crate::trees::main::principal_query::principal_query;
 use crate::trees::main::unwrapped::unwrapped;

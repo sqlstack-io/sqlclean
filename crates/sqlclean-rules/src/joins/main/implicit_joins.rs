@@ -1,6 +1,6 @@
 //! `implicit_joins`: SQLCLEAN002's comma joins.
 
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::joins::_helpers::written_joins::has_explicit_join;
 use crate::models::{Replacement, RuleEdit, RuleFinding, RuleInput};

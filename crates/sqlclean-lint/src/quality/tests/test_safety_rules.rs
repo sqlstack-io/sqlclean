@@ -258,7 +258,7 @@ fn given_safety_rule_inputs_when_linting_then_exactly_the_mistakes_are_reported(
     for test_case in &unparsed_dialect_cases {
         assert!(
             lint_unavailable(test_case.dialect)?,
-            "{}: lint is unavailable until SQLQuack parses {}",
+            "{}: lint is unavailable until SQLBabel parses {}",
             test_case.description,
             test_case.dialect
         );

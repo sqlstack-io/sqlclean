@@ -2,7 +2,7 @@
 
 use sqlclean_lint::lint::models as lint;
 
-/// SQL text tokenized and parsed under one dialect by SQLQuack.
+/// SQL text tokenized and parsed under one dialect by SQLBabel.
 pub type ParsedSql = lint::ParsedSql;
 /// One lint request: the SQL, its dialect, the selected Rules and what the host knows.
 pub type LintRequest = lint::LintRequest;

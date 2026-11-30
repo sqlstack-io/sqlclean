@@ -1,7 +1,7 @@
 //! `query_within`: the query inside parentheses.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::queries::models::Subquery;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::queries::models::Subquery;
 
 /// The query within `expression`'s parentheses and unaliased subquery nodes.
 pub(crate) fn query_within(expression: &Expression) -> &Expression {

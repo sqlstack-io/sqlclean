@@ -2,8 +2,8 @@
 
 use std::borrow::Cow;
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::schema_objects::models::TriggerBody;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::schema_objects::models::TriggerBody;
 
 /// `statements`, followed by the statements of each trigger program among them; borrowed when there are none.
 pub(super) fn with_trigger_programs(statements: &[Expression]) -> Cow<'_, [Expression]> {

@@ -1,7 +1,7 @@
 //! Which references break a scope's style of qualification.
 
-use sqlquack_syntax::expressions::names::models::Column;
-use sqlquack_syntax::tokens::models::Span;
+use sqlbabel_syntax::expressions::names::models::Column;
+use sqlbabel_syntax::tokens::models::Span;
 
 use crate::models::RuleInput;
 

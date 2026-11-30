@@ -4,8 +4,8 @@ use std::collections::{HashMap, HashSet};
 use sqlclean_rules::models::{MacroOutput, RuleInput};
 
 use serde::{Deserialize, Serialize};
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::tokens::models::Token;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::tokens::models::Token;
 
 /// A dialect lint reads, named by the parser that reads it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -97,7 +97,7 @@ pub struct SqlMacroOutput {
 pub struct LintResponse {
     pub version: u32,
     pub diagnostics: Vec<LintDiagnostic>,
-    /// Why no Rule ran, for a dialect SQLQuack does not parse yet; absent when the SQL was linted.
+    /// Why no Rule ran, for a dialect SQLBabel does not parse yet; absent when the SQL was linted.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub unavailable: Option<String>,
 }

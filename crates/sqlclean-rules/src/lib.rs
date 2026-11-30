@@ -1,4 +1,4 @@
-//! SQLClean's built-in Rules, which read SQLQuack's located tree and have no SQL text, tokens or parser.
+//! SQLClean's built-in Rules, which read SQLBabel's located tree and have no SQL text, tokens or parser.
 
 #![forbid(unsafe_code)]
 

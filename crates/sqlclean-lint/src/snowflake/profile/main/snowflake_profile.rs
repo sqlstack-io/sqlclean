@@ -1,11 +1,11 @@
 //! `snowflake_profile`: how lint reads Snowflake SQL.
 
-use sqlquack_syntax::Dialect;
+use sqlbabel_syntax::Dialect;
 
 use crate::dialects::main::shared_statements::shared_statements;
 use crate::dialects::main::shared_tokens::shared_tokens;
-use sqlquack_semantics::dialects::constants::SNOWFLAKE;
-use sqlquack_semantics::dialects::types::DialectProfile;
+use sqlbabel_semantics::dialects::constants::SNOWFLAKE;
+use sqlbabel_semantics::dialects::types::DialectProfile;
 
 use crate::dialects::models::LintProfile;
 use crate::snowflake::profile::constants::FOREIGN_AGGREGATE_CALLS;

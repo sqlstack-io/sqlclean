@@ -604,6 +604,150 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bbbb5d9659141646ae647b42fe094daf6c6192d1620870b449d9557f748b2daa"
 
 [[package]]
+name = "sqlbabel-derive"
+version = "0.38.0"
+source = "git+https://github.com/sqlstack-io/sqlbabel.git?rev=b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1#b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "sqlbabel-diagnostics"
+version = "0.38.0"
+source = "git+https://github.com/sqlstack-io/sqlbabel.git?rev=b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1#b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sqlbabel-syntax",
+]
+
+[[package]]
+name = "sqlbabel-fingerprint"
+version = "0.38.0"
+source = "git+https://github.com/sqlstack-io/sqlbabel.git?rev=b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1#b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1"
+dependencies = [
+ "sha2",
+ "sqlbabel-parse",
+ "sqlbabel-syntax",
+ "sqlbabel-tokenize",
+]
+
+[[package]]
+name = "sqlbabel-format"
+version = "0.38.0"
+source = "git+https://github.com/sqlstack-io/sqlbabel.git?rev=b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1#b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1"
+dependencies = [
+ "serde_json",
+ "sqlbabel-parse",
+ "sqlbabel-syntax",
+ "sqlbabel-tokenize",
+]
+
+[[package]]
+name = "sqlbabel-parse"
+version = "0.38.0"
+source = "git+https://github.com/sqlstack-io/sqlbabel.git?rev=b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1#b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1"
+dependencies = [
+ "sqlbabel-syntax",
+ "sqlbabel-syntax-bigquery",
+ "sqlbabel-syntax-databricks",
+ "sqlbabel-syntax-postgres",
+ "sqlbabel-syntax-snowflake",
+ "sqlbabel-syntax-sqlserver",
+]
+
+[[package]]
+name = "sqlbabel-semantics"
+version = "0.38.0"
+source = "git+https://github.com/sqlstack-io/sqlbabel.git?rev=b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1#b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1"
+dependencies = [
+ "regex",
+ "rustc-hash",
+ "saphyr-parser",
+ "serde",
+ "serde_json",
+ "sqlbabel-diagnostics",
+ "sqlbabel-parse",
+ "sqlbabel-syntax",
+ "stacker",
+]
+
+[[package]]
+name = "sqlbabel-syntax"
+version = "0.38.0"
+source = "git+https://github.com/sqlstack-io/sqlbabel.git?rev=b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1#b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sqlbabel-derive",
+ "stacker",
+ "thiserror 1.0.69",
+ "unicode-segmentation",
+]
+
+[[package]]
+name = "sqlbabel-syntax-bigquery"
+version = "0.38.0"
+source = "git+https://github.com/sqlstack-io/sqlbabel.git?rev=b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1#b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1"
+dependencies = [
+ "sqlbabel-syntax",
+ "stacker",
+]
+
+[[package]]
+name = "sqlbabel-syntax-databricks"
+version = "0.38.0"
+source = "git+https://github.com/sqlstack-io/sqlbabel.git?rev=b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1#b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1"
+dependencies = [
+ "sqlbabel-syntax",
+ "stacker",
+]
+
+[[package]]
+name = "sqlbabel-syntax-postgres"
+version = "0.38.0"
+source = "git+https://github.com/sqlstack-io/sqlbabel.git?rev=b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1#b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1"
+dependencies = [
+ "sqlbabel-syntax",
+ "stacker",
+]
+
+[[package]]
+name = "sqlbabel-syntax-snowflake"
+version = "0.38.0"
+source = "git+https://github.com/sqlstack-io/sqlbabel.git?rev=b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1#b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sqlbabel-syntax",
+ "sqlbabel-tokenize",
+ "stacker",
+ "thiserror 1.0.69",
+ "unicode-segmentation",
+]
+
+[[package]]
+name = "sqlbabel-syntax-sqlserver"
+version = "0.38.0"
+source = "git+https://github.com/sqlstack-io/sqlbabel.git?rev=b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1#b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1"
+dependencies = [
+ "sqlbabel-syntax",
+ "sqlbabel-tokenize",
+ "stacker",
+]
+
+[[package]]
+name = "sqlbabel-tokenize"
+version = "0.38.0"
+source = "git+https://github.com/sqlstack-io/sqlbabel.git?rev=b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1#b1fe6f3cc68ac1dec4ebfb90b92971f5cc30f4b1"
+dependencies = [
+ "sqlbabel-syntax",
+ "thiserror 1.0.69",
+]
+
+[[package]]
 name = "sqlclean"
 version = "0.12.2"
 dependencies = [
@@ -612,13 +756,13 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+ "sqlbabel-fingerprint",
+ "sqlbabel-format",
+ "sqlbabel-parse",
+ "sqlbabel-syntax",
+ "sqlbabel-syntax-sqlserver",
+ "sqlbabel-tokenize",
  "sqlclean-lint",
- "sqlquack-fingerprint",
- "sqlquack-format",
- "sqlquack-parse",
- "sqlquack-syntax",
- "sqlquack-syntax-sqlserver",
- "sqlquack-tokenize",
 ]
 
 [[package]]
@@ -646,163 +790,19 @@ dependencies = [
  "rayon",
  "serde",
  "serde_json",
+ "sqlbabel-parse",
+ "sqlbabel-semantics",
+ "sqlbabel-syntax",
+ "sqlbabel-tokenize",
  "sqlclean-lint",
  "sqlclean-rules",
- "sqlquack-parse",
- "sqlquack-semantics",
- "sqlquack-syntax",
- "sqlquack-tokenize",
 ]
 
 [[package]]
 name = "sqlclean-rules"
 version = "0.12.2"
 dependencies = [
- "sqlquack-syntax",
-]
-
-[[package]]
-name = "sqlquack-derive"
-version = "0.25.0"
-source = "git+https://github.com/sqlstack-io/sqlquack.git?rev=9d74b31a8d4cb14aa98d994345d3c90167646c75#9d74b31a8d4cb14aa98d994345d3c90167646c75"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "sqlquack-diagnostics"
-version = "0.25.0"
-source = "git+https://github.com/sqlstack-io/sqlquack.git?rev=9d74b31a8d4cb14aa98d994345d3c90167646c75#9d74b31a8d4cb14aa98d994345d3c90167646c75"
-dependencies = [
- "serde",
- "serde_json",
- "sqlquack-syntax",
-]
-
-[[package]]
-name = "sqlquack-fingerprint"
-version = "0.25.0"
-source = "git+https://github.com/sqlstack-io/sqlquack.git?rev=9d74b31a8d4cb14aa98d994345d3c90167646c75#9d74b31a8d4cb14aa98d994345d3c90167646c75"
-dependencies = [
- "sha2",
- "sqlquack-parse",
- "sqlquack-syntax",
- "sqlquack-tokenize",
-]
-
-[[package]]
-name = "sqlquack-format"
-version = "0.25.0"
-source = "git+https://github.com/sqlstack-io/sqlquack.git?rev=9d74b31a8d4cb14aa98d994345d3c90167646c75#9d74b31a8d4cb14aa98d994345d3c90167646c75"
-dependencies = [
- "serde_json",
- "sqlquack-parse",
- "sqlquack-syntax",
- "sqlquack-tokenize",
-]
-
-[[package]]
-name = "sqlquack-parse"
-version = "0.25.0"
-source = "git+https://github.com/sqlstack-io/sqlquack.git?rev=9d74b31a8d4cb14aa98d994345d3c90167646c75#9d74b31a8d4cb14aa98d994345d3c90167646c75"
-dependencies = [
- "sqlquack-syntax",
- "sqlquack-syntax-bigquery",
- "sqlquack-syntax-databricks",
- "sqlquack-syntax-postgres",
- "sqlquack-syntax-snowflake",
- "sqlquack-syntax-sqlserver",
-]
-
-[[package]]
-name = "sqlquack-semantics"
-version = "0.25.0"
-source = "git+https://github.com/sqlstack-io/sqlquack.git?rev=9d74b31a8d4cb14aa98d994345d3c90167646c75#9d74b31a8d4cb14aa98d994345d3c90167646c75"
-dependencies = [
- "regex",
- "rustc-hash",
- "saphyr-parser",
- "serde",
- "serde_json",
- "sqlquack-diagnostics",
- "sqlquack-parse",
- "sqlquack-syntax",
- "stacker",
-]
-
-[[package]]
-name = "sqlquack-syntax"
-version = "0.25.0"
-source = "git+https://github.com/sqlstack-io/sqlquack.git?rev=9d74b31a8d4cb14aa98d994345d3c90167646c75#9d74b31a8d4cb14aa98d994345d3c90167646c75"
-dependencies = [
- "serde",
- "serde_json",
- "sqlquack-derive",
- "stacker",
- "thiserror 1.0.69",
- "unicode-segmentation",
-]
-
-[[package]]
-name = "sqlquack-syntax-bigquery"
-version = "0.25.0"
-source = "git+https://github.com/sqlstack-io/sqlquack.git?rev=9d74b31a8d4cb14aa98d994345d3c90167646c75#9d74b31a8d4cb14aa98d994345d3c90167646c75"
-dependencies = [
- "sqlquack-syntax",
- "stacker",
-]
-
-[[package]]
-name = "sqlquack-syntax-databricks"
-version = "0.25.0"
-source = "git+https://github.com/sqlstack-io/sqlquack.git?rev=9d74b31a8d4cb14aa98d994345d3c90167646c75#9d74b31a8d4cb14aa98d994345d3c90167646c75"
-dependencies = [
- "sqlquack-syntax",
- "stacker",
-]
-
-[[package]]
-name = "sqlquack-syntax-postgres"
-version = "0.25.0"
-source = "git+https://github.com/sqlstack-io/sqlquack.git?rev=9d74b31a8d4cb14aa98d994345d3c90167646c75#9d74b31a8d4cb14aa98d994345d3c90167646c75"
-dependencies = [
- "sqlquack-syntax",
- "stacker",
-]
-
-[[package]]
-name = "sqlquack-syntax-snowflake"
-version = "0.25.0"
-source = "git+https://github.com/sqlstack-io/sqlquack.git?rev=9d74b31a8d4cb14aa98d994345d3c90167646c75#9d74b31a8d4cb14aa98d994345d3c90167646c75"
-dependencies = [
- "serde",
- "serde_json",
- "sqlquack-syntax",
- "sqlquack-tokenize",
- "stacker",
- "thiserror 1.0.69",
- "unicode-segmentation",
-]
-
-[[package]]
-name = "sqlquack-syntax-sqlserver"
-version = "0.25.0"
-source = "git+https://github.com/sqlstack-io/sqlquack.git?rev=9d74b31a8d4cb14aa98d994345d3c90167646c75#9d74b31a8d4cb14aa98d994345d3c90167646c75"
-dependencies = [
- "sqlquack-syntax",
- "sqlquack-tokenize",
- "stacker",
-]
-
-[[package]]
-name = "sqlquack-tokenize"
-version = "0.25.0"
-source = "git+https://github.com/sqlstack-io/sqlquack.git?rev=9d74b31a8d4cb14aa98d994345d3c90167646c75#9d74b31a8d4cb14aa98d994345d3c90167646c75"
-dependencies = [
- "sqlquack-syntax",
- "thiserror 1.0.69",
+ "sqlbabel-syntax",
 ]
 
 [[package]]

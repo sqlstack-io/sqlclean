@@ -2,9 +2,9 @@
 
 use std::collections::{HashMap, HashSet};
 
-use sqlquack_syntax::expressions::queries::models::{Cte, Join, JoinKind, Select, With};
-use sqlquack_syntax::tokens::models::Span;
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::queries::models::{Cte, Join, JoinKind, Select, With};
+use sqlbabel_syntax::tokens::models::Span;
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::models::{OutputFinding, OutputKind, Replacement, RuleEdit, RuleFinding, RuleInput};
 use crate::outputs::_helpers::removal_safety::{

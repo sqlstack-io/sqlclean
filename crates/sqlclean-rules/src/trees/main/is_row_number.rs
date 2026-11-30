@@ -1,6 +1,6 @@
 //! `is_row_number`: whether a node is `ROW_NUMBER()`, as a typed node or as written.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use crate::trees::main::call_name::call_name;
 

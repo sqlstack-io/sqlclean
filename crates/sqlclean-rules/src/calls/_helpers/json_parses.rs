@@ -2,9 +2,9 @@
 
 use std::collections::HashMap;
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::names::models::Column;
-use sqlquack_syntax::tokens::models::Span;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::names::models::Column;
+use sqlbabel_syntax::tokens::models::Span;
 
 use crate::models::{DialectFacts, JsonParseFinding};
 use crate::names::main::resolved::resolved;

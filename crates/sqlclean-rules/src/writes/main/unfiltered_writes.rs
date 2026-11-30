@@ -1,6 +1,6 @@
 //! `unfiltered_writes`: SQLCLEAN049's writes that change every row.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use crate::models::{RuleFinding, RuleInput};
 use crate::writes::_helpers::limits::{delete_is_limited, update_is_limited};

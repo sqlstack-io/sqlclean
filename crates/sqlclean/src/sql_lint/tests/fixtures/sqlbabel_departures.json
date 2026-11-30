@@ -108,21 +108,21 @@
   "dialect": "snowflake",
   "sql": "WITH t (SELECT 1 AS c) SELECT c FROM t",
   "formatted": null,
-  "reason": "Snowflake rejects a CTE body without AS, so SQLQuack's parser refuses it",
+  "reason": "Snowflake rejects a CTE body without AS, so SQLBabel's parser refuses it",
   "receipt": "sf.query.with.select.k8b29420d51a4"
  },
  {
   "dialect": "snowflake",
   "sql": "SELECT DATE_PART('month' FROM CAST('2024-04-08' AS DATE))",
   "formatted": null,
-  "reason": "Snowflake rejects a quoted date part in the FROM form of DATE_PART, so SQLQuack's parser refuses it",
+  "reason": "Snowflake rejects a quoted date part in the FROM form of DATE_PART, so SQLBabel's parser refuses it",
   "receipt": "sf.functions.date-part.date-part-from.k10b598e047b5"
  },
  {
   "dialect": "snowflake",
   "sql": "SELECT * FROM t, UNNEST(x) WITH ORDINALITY",
   "formatted": null,
-  "reason": "Snowflake has no UNNEST, so SQLQuack's parser refuses it",
+  "reason": "Snowflake has no UNNEST, so SQLBabel's parser refuses it",
   "receipt": "sf.query.format-probe.k47586a1689b7"
  },
  {
@@ -220,147 +220,147 @@
   "dialect": "tsql",
   "sql": "SELECT * FROM t WHERE NOT c",
   "formatted": null,
-  "reason": "SQL Server rejects it: `An expression of non-boolean type specified in a context where a condition is expected, near 'c'.` (4145); SQLQuack's parser refuses it (`An expression of non-boolean type specified in a context where a condition is expected.`); SQLClean formatted it",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/sqlserver_receipts.jsonl"
+  "reason": "SQL Server rejects it: `An expression of non-boolean type specified in a context where a condition is expected, near 'c'.` (4145); SQLBabel's parser refuses it (`An expression of non-boolean type specified in a context where a condition is expected.`); SQLClean formatted it",
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/sqlserver_receipts.jsonl"
  },
  {
   "dialect": "tsql",
   "sql": "SELECT TOP 10 PERCENT",
   "formatted": null,
-  "reason": "SQL Server rejects it: `Incorrect syntax near 'PERCENT'.` (102); SQLQuack's parser refuses it (`Incorrect syntax near the end of the input.`); SQLClean formatted it",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/sqlserver_receipts.jsonl"
+  "reason": "SQL Server rejects it: `Incorrect syntax near 'PERCENT'.` (102); SQLBabel's parser refuses it (`Incorrect syntax near the end of the input.`); SQLClean formatted it",
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/sqlserver_receipts.jsonl"
  },
  {
   "dialect": "tsql",
   "sql": "SELECT TOP 10 PERCENT WITH TIES",
   "formatted": null,
-  "reason": "SQL Server rejects it: `Incorrect syntax near 'TIES'.` (102); SQLQuack's parser refuses it (`Incorrect syntax near the end of the input.`); SQLClean formatted it",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/sqlserver_receipts.jsonl"
+  "reason": "SQL Server rejects it: `Incorrect syntax near 'TIES'.` (102); SQLBabel's parser refuses it (`Incorrect syntax near the end of the input.`); SQLClean formatted it",
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/sqlserver_receipts.jsonl"
  },
  {
   "dialect": "tsql",
   "sql": "SELECT [x] FROM [a].[b] FOR SYSTEM_TIME FROM c TO d",
   "formatted": null,
-  "reason": "SQL Server rejects it: `Incorrect syntax near 'c'.` (102); SQLQuack's parser refuses it (`Incorrect syntax near 'c'.`); SQLClean formatted it",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/sqlserver_receipts.jsonl"
+  "reason": "SQL Server rejects it: `Incorrect syntax near 'c'.` (102); SQLBabel's parser refuses it (`Incorrect syntax near 'c'.`); SQLClean formatted it",
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/sqlserver_receipts.jsonl"
  },
  {
   "dialect": "tsql",
   "sql": "SELECT [x] FROM [a].[b] FOR SYSTEM_TIME BETWEEN c AND d",
   "formatted": null,
-  "reason": "SQL Server rejects it: `Incorrect syntax near 'c'.` (102); SQLQuack's parser refuses it (`Incorrect syntax near 'c'.`); SQLClean formatted it",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/sqlserver_receipts.jsonl"
+  "reason": "SQL Server rejects it: `Incorrect syntax near 'c'.` (102); SQLBabel's parser refuses it (`Incorrect syntax near 'c'.`); SQLClean formatted it",
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/sqlserver_receipts.jsonl"
  },
  {
   "dialect": "tsql",
   "sql": "SELECT [x] FROM [a].[b] FOR SYSTEM_TIME CONTAINED IN (c, d)",
   "formatted": null,
-  "reason": "SQL Server rejects it: `Incorrect syntax near 'c'.` (102); SQLQuack's parser refuses it (`Incorrect syntax near 'c'.`); SQLClean formatted it",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/sqlserver_receipts.jsonl"
+  "reason": "SQL Server rejects it: `Incorrect syntax near 'c'.` (102); SQLBabel's parser refuses it (`Incorrect syntax near 'c'.`); SQLClean formatted it",
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/sqlserver_receipts.jsonl"
  },
  {
   "dialect": "tsql",
   "sql": "SELECT NEXT VALUE FOR db.schema.sequence_name OVER (ORDER BY foo), col",
   "formatted": null,
-  "reason": "SQL Server rejects it: `Incorrect syntax near the keyword 'schema'.` (156); SQLQuack's parser refuses it (`Incorrect syntax near 'schema'.`); SQLClean formatted it",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/sqlserver_receipts.jsonl"
+  "reason": "SQL Server rejects it: `Incorrect syntax near the keyword 'schema'.` (156); SQLBabel's parser refuses it (`Incorrect syntax near 'schema'.`); SQLClean formatted it",
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/sqlserver_receipts.jsonl"
  },
  {
   "dialect": "bigquery",
   "sql": "SELECT * FROM x.*",
   "formatted": null,
   "reason": "BigQuery rejects it: `Syntax error: Unexpected \"*\" at [1:17]`; SQLClean formatted it",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/bigquery_receipts.jsonl"
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/bigquery_receipts.jsonl"
  },
  {
   "dialect": "bigquery",
   "sql": "SELECT * FROM x.y*",
   "formatted": null,
   "reason": "BigQuery rejects it: a wildcard table needs backquotes (`Syntax error: Expected end of input but got \"*\" at [1:18]`); SQLClean formatted it",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/bigquery_receipts.jsonl"
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/bigquery_receipts.jsonl"
  },
  {
   "dialect": "bigquery",
   "sql": "SELECT 1 AS hash",
   "formatted": null,
   "reason": "BigQuery rejects it: HASH is a reserved keyword (`Syntax error: Unexpected keyword HASH at [1:13]`); SQLClean formatted it",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/bigquery_receipts.jsonl"
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/bigquery_receipts.jsonl"
  },
  {
   "dialect": "bigquery",
   "sql": "SELECT 1 AS at",
   "formatted": null,
   "reason": "BigQuery rejects it: AT is a reserved keyword (`Syntax error: Unexpected keyword AT at [1:13]`); SQLClean formatted it",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/bigquery_receipts.jsonl"
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/bigquery_receipts.jsonl"
  },
  {
   "dialect": "bigquery",
   "sql": "WITH cte(c) AS (SELECT * FROM t) SELECT * FROM cte",
   "formatted": null,
   "reason": "BigQuery rejects it: GoogleSQL has no CTE column list (`Syntax error: Expected \")\" but got identifier \"c\" at [1:10]`); SQLClean formatted it",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/bigquery_receipts.jsonl"
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/bigquery_receipts.jsonl"
  },
  {
   "dialect": "bigquery",
   "sql": "SELECT * FROM t AS t(c1, c2)",
   "formatted": null,
   "reason": "BigQuery rejects it: GoogleSQL has no alias column list (`Syntax error: Expected end of input but got \"(\" at [1:21]`); SQLClean formatted it",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/bigquery_receipts.jsonl"
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/bigquery_receipts.jsonl"
  },
  {
   "dialect": "bigquery",
   "sql": "SELECT ARRAY(SELECT AS STRUCT 1 a, 2 b)",
   "formatted": "SELECT\n  ARRAY(\n    SELECT AS STRUCT\n      1 a,\n      2 b\n  )",
-  "reason": "SQLClean's Polyglot printer left a subquery call argument on the call's line; SQLQuack lays it out as any other subquery, as for PostgreSQL's ARRAY(SELECT ...)",
+  "reason": "SQLClean's Polyglot printer left a subquery call argument on the call's line; SQLBabel lays it out as any other subquery, as for PostgreSQL's ARRAY(SELECT ...)",
   "receipt": null
  },
  {
   "dialect": "bigquery",
   "sql": "SELECT STRUCT<STRING>((SELECT 'foo')).*",
   "formatted": "SELECT\n  STRUCT<STRING> (\n    (\n      SELECT 'foo'\n    )\n  ).*",
-  "reason": "SQLClean's Polyglot printer put a space before `.*` and hugged the inner parenthesis; SQLQuack keeps the field access touching its operand and puts the multi-line parenthesised group on its own lines",
+  "reason": "SQLClean's Polyglot printer put a space before `.*` and hugged the inner parenthesis; SQLBabel keeps the field access touching its operand and puts the multi-line parenthesised group on its own lines",
   "receipt": null
  },
  {
   "dialect": "bigquery",
   "sql": "select array_contains([1, 2, 3], 1)",
   "formatted": "SELECT ARRAY_CONTAINS([1, 2, 3], 1)",
-  "reason": "SQLQuack upper-cases a called function name, as in every dialect, and BigQuery function names are case-insensitive; SQLClean kept the authored case",
+  "reason": "SQLBabel upper-cases a called function name, as in every dialect, and BigQuery function names are case-insensitive; SQLClean kept the authored case",
   "receipt": null
  },
  {
   "dialect": "postgres",
   "sql": "SELECT id, name FROM xml_data AS t, XMLTABLE('/root/user' PASSING t.xml COLUMNS id INT PATH '@id', name TEXT PATH 'name/text()') AS x",
   "formatted": "SELECT\n  id,\n  name\nFROM xml_data AS t, XMLTABLE(\n  '/root/user' PASSING t.xml COLUMNS id INT PATH '@id',\n  name TEXT PATH 'name/text()'\n) AS x",
-  "reason": "SQLClean's Polyglot printer put XMLTABLE's PASSING and COLUMNS on lines of their own; SQLQuack lays XMLTABLE out as any call, splitting its arguments at commas, and PostgreSQL 18.6 returns the same columns and rows for both",
+  "reason": "SQLClean's Polyglot printer put XMLTABLE's PASSING and COLUMNS on lines of their own; SQLBabel lays XMLTABLE out as any call, splitting its arguments at commas, and PostgreSQL 18.6 returns the same columns and rows for both",
   "receipt": null
  },
  {
   "dialect": "postgres",
   "sql": "SELECT id, value FROM xml_content AS t, XMLTABLE(XMLNAMESPACES('http://example.com/ns1' AS ns1, 'http://example.com/ns2' AS ns2), '/root/data' PASSING t.xml COLUMNS id INT PATH '@ns1:id', value TEXT PATH 'ns2:value/text()') AS x",
   "formatted": "SELECT\n  id,\n  value\nFROM xml_content AS t, XMLTABLE(\n  XMLNAMESPACES('http://example.com/ns1' AS ns1, 'http://example.com/ns2' AS ns2),\n  '/root/data' PASSING t.xml COLUMNS id INT PATH '@ns1:id',\n  value TEXT PATH 'ns2:value/text()'\n) AS x",
-  "reason": "SQLClean refused it; PostgreSQL 18.6 parses it, and SQLQuack's parser does too",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 parses it, then stops at binding with 42P01"
+  "reason": "SQLClean refused it; PostgreSQL 18.6 parses it, and SQLBabel's parser does too",
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 parses it, then stops at binding with 42P01"
  },
  {
   "dialect": "postgres",
   "sql": "SELECT * FROM ROWS FROM (FUNC1(col1) AS alias1(\"col1\" TEXT), FUNC2(col2) AS alias2(\"col2\" INT)) WITH ORDINALITY",
   "formatted": null,
-  "reason": "PostgreSQL 18.6 rejects a table alias on a ROWS FROM function, and SQLQuack's parser refuses it too; SQLClean formatted it",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 rejects it, 42601 at 41: syntax error at or near \"alias1\""
+  "reason": "PostgreSQL 18.6 rejects a table alias on a ROWS FROM function, and SQLBabel's parser refuses it too; SQLClean formatted it",
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 rejects it, 42601 at 41: syntax error at or near \"alias1\""
  },
  {
   "dialect": "postgres",
   "sql": "SELECT * FROM table1, ROWS FROM (FUNC1(col1) AS alias1(\"col1\" TEXT)) WITH ORDINALITY AS alias3(\"col3\" INT, \"col4\" TEXT)",
   "formatted": null,
-  "reason": "PostgreSQL 18.6 rejects a table alias on a ROWS FROM function, and SQLQuack's parser refuses it too; SQLClean formatted it",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 rejects it, 42601 at 49: syntax error at or near \"alias1\""
+  "reason": "PostgreSQL 18.6 rejects a table alias on a ROWS FROM function, and SQLBabel's parser refuses it too; SQLClean formatted it",
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 rejects it, 42601 at 49: syntax error at or near \"alias1\""
  },
  {
   "dialect": "postgres",
   "sql": "SELECT to_timestamp(123)::time without time zone",
   "formatted": "SELECT TO_TIMESTAMP(123)::time without time zone",
-  "reason": "SQLQuack upper-cases a called function name, as in every dialect, and PostgreSQL folds an unquoted function name to lower case; SQLClean kept the authored case",
+  "reason": "SQLBabel upper-cases a called function name, as in every dialect, and PostgreSQL folds an unquoted function name to lower case; SQLClean kept the authored case",
   "receipt": null
  },
  {
@@ -381,29 +381,29 @@
   "dialect": "postgres",
   "sql": "SELECT date_col - INTERVAL '30' DAY FROM t",
   "formatted": "SELECT date_col - INTERVAL '30' DAY\nFROM t",
-  "reason": "SQLClean refused it; PostgreSQL 18.6 parses it, and SQLQuack's parser does too",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 parses it, then stops at binding with 42P01"
+  "reason": "SQLClean refused it; PostgreSQL 18.6 parses it, and SQLBabel's parser does too",
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 parses it, then stops at binding with 42P01"
  },
  {
   "dialect": "postgres",
   "sql": "SELECT date_col - INTERVAL '1' HOUR AS one_hour_later",
   "formatted": "SELECT date_col - INTERVAL '1' HOUR AS one_hour_later",
-  "reason": "SQLClean refused it; PostgreSQL 18.6 parses it, and SQLQuack's parser does too",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 parses it, then stops at binding with 42703"
+  "reason": "SQLClean refused it; PostgreSQL 18.6 parses it, and SQLBabel's parser does too",
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 parses it, then stops at binding with 42703"
  },
  {
   "dialect": "postgres",
   "sql": "SELECT date_add(current_date, interval '7' day)",
   "formatted": "SELECT DATE_ADD(CURRENT_DATE, INTERVAL '7' DAY)",
-  "reason": "SQLClean refused it; PostgreSQL 18.6 parses it, and SQLQuack's parser does too; SQLQuack upper-cases the called name, as in every dialect, and PostgreSQL folds an unquoted function name",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 parses it and runs it"
+  "reason": "SQLClean refused it; PostgreSQL 18.6 parses it, and SQLBabel's parser does too; SQLBabel upper-cases the called name, as in every dialect, and PostgreSQL folds an unquoted function name",
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 parses it and runs it"
  },
  {
   "dialect": "postgres",
   "sql": "select count() OVER(partition by a order by a range offset preceding exclude current row)",
   "formatted": null,
   "reason": "PostgreSQL 18.6 rejects it as a syntax error, and the native parser agrees",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 rejects it, 42601 at 53: syntax error at or near \"offset\""
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 rejects it, 42601 at 53: syntax error at or near \"offset\""
  },
  {
   "dialect": "postgres",
@@ -424,42 +424,42 @@
   "sql": "SELECT js, js IS JSON ARRAY WITH UNIQUE KEYS AS \"array w. UK?\", js IS JSON ARRAY WITHOUT UNIQUE KEYS AS \"array w/o UK?\", js IS JSON ARRAY UNIQUE KEYS AS \"array w UK 2?\" FROM t",
   "formatted": null,
   "reason": "PostgreSQL 18.6 rejects it as a syntax error, and the native parser agrees",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 rejects it, 42601 at 146: syntax error at or near \"KEYS\""
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 rejects it, 42601 at 146: syntax error at or near \"KEYS\""
  },
  {
   "dialect": "postgres",
   "sql": "SELECT * FROM foo WHERE id = %s",
   "formatted": null,
   "reason": "PostgreSQL 18.6 rejects it as a syntax error, and the native parser agrees",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 rejects it, 42601 at 30: syntax error at or near \"%\""
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 rejects it, 42601 at 30: syntax error at or near \"%\""
  },
  {
   "dialect": "postgres",
   "sql": "SELECT * FROM foo WHERE id = %(id_param)s",
   "formatted": null,
   "reason": "PostgreSQL 18.6 rejects it as a syntax error, and the native parser agrees",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 rejects it, 42601 at 30: syntax error at or near \"%\""
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 rejects it, 42601 at 30: syntax error at or near \"%\""
  },
  {
   "dialect": "postgres",
   "sql": "SELECT * FROM foo WHERE id = ?",
   "formatted": null,
   "reason": "PostgreSQL 18.6 rejects it as a syntax error, and the native parser agrees",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 rejects it, 42601 at 31: syntax error at end of input"
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 rejects it, 42601 at 31: syntax error at end of input"
  },
  {
   "dialect": "postgres",
   "sql": "SELECT MLEAST(VARIADIC ARRAY[]::numeric[])",
   "formatted": "SELECT MLEAST(VARIADIC ARRAY[]::numeric[])",
-  "reason": "SQLClean refused it; PostgreSQL 18.6 parses it, and SQLQuack's parser does too",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 parses it, then stops at binding with 42883"
+  "reason": "SQLClean refused it; PostgreSQL 18.6 parses it, and SQLBabel's parser does too",
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 parses it, then stops at binding with 42883"
  },
  {
   "dialect": "postgres",
   "sql": "SELECT a, LOGICAL_OR(b) FROM table GROUP BY a",
   "formatted": null,
   "reason": "PostgreSQL 18.6 rejects it as a syntax error, and the native parser agrees",
-  "receipt": "crates/sqlquack-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 rejects it, 42601 at 30: syntax error at or near \"table\""
+  "receipt": "crates/sqlbabel-format/src/format/tests/fixtures/pg18.6_receipts.jsonl: PostgreSQL 18.6 rejects it, 42601 at 30: syntax error at or near \"table\""
  },
  {
   "dialect": "postgres",
@@ -486,7 +486,7 @@
   "dialect": "databricks",
   "sql": "WITH t AS (SELECT '{\"x-y\": \"z\"}' AS c) SELECT get_json_object(c, '$.x-y') FROM t",
   "formatted": "WITH t AS (\n  SELECT '{\"x-y\": \"z\"}' AS c\n)\n\nSELECT GET_JSON_OBJECT(c, '$.x-y')\nFROM t",
-  "reason": "SQLClean kept the call's authored case because its Polyglot oracle rewrites the JSON path `'$.x-y'` as `'$[\"x-y\"]'`, as SQLGlot does; SQLQuack upper-cases a called name in every dialect",
+  "reason": "SQLClean kept the call's authored case because its Polyglot oracle rewrites the JSON path `'$.x-y'` as `'$[\"x-y\"]'`, as SQLGlot does; SQLBabel upper-cases a called name in every dialect",
   "receipt": null
  }
 ]

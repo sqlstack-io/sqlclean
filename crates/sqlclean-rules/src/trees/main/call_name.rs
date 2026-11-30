@@ -1,6 +1,6 @@
 //! `call_name`: the name of a call the parser kept as written, such as Snowflake's `ROW_NUMBER()`.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 /// The name of an unqualified call the parser kept as written; `None` for any other node.
 pub(crate) fn call_name(expression: &Expression) -> Option<&str> {

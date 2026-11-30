@@ -1,4 +1,4 @@
-//! SQLClean's lint engine, which hands its built-in Rules SQLQuack's syntax trees.
+//! SQLClean's lint engine, which hands its built-in Rules SQLBabel's syntax trees.
 
 #![forbid(unsafe_code)]
 

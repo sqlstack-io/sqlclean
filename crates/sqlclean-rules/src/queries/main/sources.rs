@@ -1,7 +1,7 @@
 //! `sources`: the relations a SELECT reads.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::queries::models::Select;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::queries::models::Select;
 
 use crate::queries::main::lower::lower;
 

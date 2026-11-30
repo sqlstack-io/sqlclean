@@ -59,7 +59,7 @@ pub struct StaleException {
     pub relation: Option<String>,
 }
 
-/// A file not checked because SQLQuack does not parse its dialect yet; a notice, not a problem.
+/// A file not checked because SQLBabel does not parse its dialect yet; a notice, not a problem.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct UnavailableFile {
     pub path: String,
@@ -71,7 +71,7 @@ pub struct UnavailableFile {
 pub struct CheckOutcome {
     pub findings: Vec<Finding>,
     pub stale_exceptions: Vec<StaleException>,
-    /// Files whose dialect has no SQLQuack parser, by path; they never fail the check.
+    /// Files whose dialect has no SQLBabel parser, by path; they never fail the check.
     pub unavailable: Vec<UnavailableFile>,
 }
 

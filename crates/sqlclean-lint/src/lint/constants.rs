@@ -1,4 +1,4 @@
-/// Dialect names SQLClean's engine accepted that SQLQuack does not parse yet; their lint is unavailable.
+/// Dialect names SQLClean's engine accepted that SQLBabel does not parse yet; their lint is unavailable.
 pub(crate) const UNPARSED_DIALECTS: [&str; 38] = [
     "arrow-datafusion",
     "arrow_datafusion",
@@ -52,4 +52,4 @@ pub(crate) const CROSS_JOIN_PATH_PLACEHOLDER: &str = "<path of this file>";
 pub(crate) const CROSS_JOIN_REASON_PLACEHOLDER: &str = "<why this deviation is intentional>";
 /// Why SQL in a dialect the crate was built without, through its feature, is not linted.
 pub const UNBUILT_DIALECT_FAILURE: &str =
-    "SQLQuack's lint was built without this dialect's feature";
+    "SQLBabel's lint was built without this dialect's feature";

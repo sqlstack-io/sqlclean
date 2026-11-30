@@ -1,6 +1,6 @@
 //! Token positions that decide which authored words may change letter case.
 
-use sqlquack_syntax::tokens::models::TokenType;
+use sqlbabel_syntax::tokens::models::TokenType;
 
 /// Column aliases after `AS` may be any keyword in DuckDB and PostgreSQL.
 pub(crate) const ALIAS_KEYWORD: &str = "AS";

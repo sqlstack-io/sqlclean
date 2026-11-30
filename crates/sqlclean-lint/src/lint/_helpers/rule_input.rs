@@ -2,7 +2,7 @@
 
 use std::collections::HashSet;
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use sqlclean_rules::models::{
     DialectFacts, Fixture, MacroOutput, Placeholders, RuleInput, RuleSettings,

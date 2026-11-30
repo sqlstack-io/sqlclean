@@ -1,7 +1,7 @@
 //! PostgreSQL's own strict parser, with where it stopped when it refuses SQL.
 
-use sqlquack_parse::postgres::{StrictFailure, parse_strict};
-use sqlquack_syntax::Expression;
+use sqlbabel_parse::postgres::{StrictFailure, parse_strict};
+use sqlbabel_syntax::Expression;
 
 /// The statements PostgreSQL's own parser reads from `sql`; on refusal, its byte position and parse message, if any.
 pub(crate) fn strict_parse(sql: &str) -> Result<Vec<Expression>, (usize, Option<String>)> {

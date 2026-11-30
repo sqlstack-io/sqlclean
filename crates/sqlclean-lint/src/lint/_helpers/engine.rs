@@ -2,7 +2,7 @@ use std::borrow::Cow;
 use std::collections::HashSet;
 
 use sqlclean_rules::models::RuleInput;
-use sqlquack_syntax::{CallMode, Expression};
+use sqlbabel_syntax::{CallMode, Expression};
 
 use crate::dialects::main::lint_dialect::lint_dialect;
 use crate::lint::_helpers::parsing::parse;
@@ -323,7 +323,7 @@ pub(crate) fn lint(request: LintRequest) -> Result<LintResponse, String> {
             version: LINT_API_VERSION,
             diagnostics: Vec::new(),
             unavailable: Some(format!(
-                "SQL lint is unavailable for the {} dialect: SQLQuack does not parse it yet",
+                "SQL lint is unavailable for the {} dialect: SQLBabel does not parse it yet",
                 request.dialect
             )),
         });

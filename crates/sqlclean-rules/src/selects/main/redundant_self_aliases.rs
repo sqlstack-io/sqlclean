@@ -1,8 +1,8 @@
 //! `redundant_self_aliases`: SQLCLEAN016's columns aliased to an exact copy of their name.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::names::models::Identifier;
-use sqlquack_syntax::tokens::models::Span;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::names::models::Identifier;
+use sqlbabel_syntax::tokens::models::Span;
 
 use crate::models::{RuleFinding, RuleInput};
 use crate::trees::main::selects::selects;

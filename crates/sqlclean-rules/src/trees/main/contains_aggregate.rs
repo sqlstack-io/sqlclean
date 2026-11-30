@@ -1,7 +1,7 @@
 //! `contains_aggregate`: whether a node or any node below it is an aggregate call.
 
 use crate::models::DialectFacts;
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::trees::main::is_aggregate::is_aggregate;
 

@@ -1,7 +1,7 @@
 //! The edits Rules return, rendered on the SQL only the engine holds.
 
 use sqlclean_rules::models::{Replacement, RuleEdit};
-use sqlquack_syntax::tokens::models::{Span, Token};
+use sqlbabel_syntax::tokens::models::{Span, Token};
 
 use crate::lint::models::LintEdit;
 

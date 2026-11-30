@@ -1,8 +1,8 @@
 //! Select items that give their output no name.
 
-use sqlquack_syntax::expressions::queries::models::Select;
-use sqlquack_syntax::tokens::models::OperatorSpan;
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::queries::models::Select;
+use sqlbabel_syntax::tokens::models::OperatorSpan;
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::models::{RuleFinding, RuleInput};
 use crate::selects::_helpers::stars::is_wildcard;

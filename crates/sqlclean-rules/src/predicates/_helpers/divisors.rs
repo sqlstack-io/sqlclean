@@ -1,7 +1,7 @@
 //! Divisions and their literal divisors.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::tokens::models::Span;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::tokens::models::Span;
 
 use crate::trees::main::number_text::number_text;
 use crate::trees::main::unwrapped::unwrapped;

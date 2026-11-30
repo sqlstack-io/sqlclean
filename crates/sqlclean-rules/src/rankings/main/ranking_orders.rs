@@ -1,6 +1,6 @@
 //! `ranking_orders`: SQLCLEAN018's undetermined rankings and SQLCLEAN043's long sorts.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use crate::models::{RankingFinding, RuleInput};
 use crate::rankings::_helpers::keys::{covers, key_environment, window_columns};

@@ -1,4 +1,4 @@
-//! SQL lint Rules over SQLQuack's tokens and syntax trees.
+//! SQL lint Rules over SQLBabel's tokens and syntax trees.
 
 pub mod _helpers;
 pub mod constants;

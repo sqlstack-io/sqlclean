@@ -1,7 +1,7 @@
 //! Types of the dialect profiles.
 
-use sqlquack_syntax::tokens::models::Token;
-use sqlquack_syntax::{CallMode, Expression, ParseOptions};
+use sqlbabel_syntax::tokens::models::Token;
+use sqlbabel_syntax::{CallMode, Expression, ParseOptions};
 
 /// The tokens of some SQL as a dialect reads them, or why it cannot.
 pub(crate) type ReadTokens = fn(&str) -> Result<Vec<Token>, String>;

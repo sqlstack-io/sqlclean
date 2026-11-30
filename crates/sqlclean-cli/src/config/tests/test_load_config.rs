@@ -110,7 +110,7 @@ fn given_invalid_values_when_loading_then_each_is_rejected_with_its_reason() -> 
             expected_error: "indent must be between 1 and 8",
         },
         RejectedConfigTestCase {
-            description: "a function-call depth above SQLQuack's ceiling",
+            description: "a function-call depth above SQLBabel's ceiling",
             config_text: "max_function_call_depth = 513\n",
             expected_error: "max_function_call_depth must be between 1 and 512",
         },

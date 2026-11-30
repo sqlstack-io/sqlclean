@@ -456,14 +456,14 @@ fn given_sql_text_when_finding_statement_ends_then_each_ends_after_its_terminato
 }
 
 #[test]
-fn given_a_dialect_sqlquack_does_not_parse_when_collecting_facts_then_they_are_unavailable_not_empty()
+fn given_a_dialect_sqlbabel_does_not_parse_when_collecting_facts_then_they_are_unavailable_not_empty()
 -> Result<(), String> {
     let test_cases = [
         UnavailableFactsTestCase {
-            description: "MySQL has no SQLQuack parser, so its facts are unavailable",
+            description: "MySQL has no SQLBabel parser, so its facts are unavailable",
             dialect: "mysql",
             expected_unavailable: Some(
-                "SQL facts are unavailable for the mysql dialect: SQLQuack does not parse it yet",
+                "SQL facts are unavailable for the mysql dialect: SQLBabel does not parse it yet",
             ),
         },
         UnavailableFactsTestCase {

@@ -1,7 +1,7 @@
 //! `inserts_without_columns`: SQLCLEAN050's inserts that leave their columns to the table.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::statements::models::Insert;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::statements::models::Insert;
 
 use crate::models::{RuleFinding, RuleInput};
 

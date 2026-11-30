@@ -1,8 +1,8 @@
 //! BETWEEN bounds whose order is exact.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::names::models::Literal;
-use sqlquack_syntax::expressions::types::models::DataType;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::names::models::Literal;
+use sqlbabel_syntax::expressions::types::models::DataType;
 
 use crate::trees::main::number_text::number_text;
 use crate::trees::main::unwrapped::unwrapped;

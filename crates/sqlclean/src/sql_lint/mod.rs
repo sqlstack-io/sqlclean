@@ -1,4 +1,4 @@
-//! SQL lint Rules and the deterministic formatter, both on SQLQuack.
+//! SQL lint Rules and the deterministic formatter, both on SQLBabel.
 
 pub mod _helpers;
 pub mod constants;

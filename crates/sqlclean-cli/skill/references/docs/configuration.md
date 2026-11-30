@@ -138,7 +138,7 @@ SELECT [order id] FROM orders
 error[SQLCLEAN999]: SQL could not be parsed as duckdb: Parse error at line 1, column 17: Expected RBracket, got Var ('id') near [SELECT [order id] FROM orders]
 ```
 
-SQLClean reads SQL with SQLQuack's parsers. `check` and `fix` read `bigquery`, `databricks`,
+SQLClean reads SQL with SQLBabel's parsers. `check` and `fix` read `bigquery`, `databricks`,
 `duckdb`, `generic`, `postgres`, `snowflake` and `sqlite` files, and `format` lays out `bigquery`,
 `databricks`, `duckdb`, `postgres`, `snowflake` and `tsql` files. A `generic` or `sqlite` file is
 checked and fixed but left as written by `format`; a `tsql` file is formatted, by `fix` too, but its
@@ -147,7 +147,7 @@ formatted: `check` reports it once as a warning (in JSON, under `unavailable`), 
 unchanged with a warning, and it never fails a command or counts as a problem.
 
 ```text
-warning: SQL lint is unavailable for the mysql dialect: SQLQuack does not parse it yet
+warning: SQL lint is unavailable for the mysql dialect: SQLBabel does not parse it yet
   --> reports/q.sql
 ```
 

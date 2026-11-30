@@ -15,7 +15,7 @@ pub(crate) struct TokenContext<'a> {
 }
 
 impl TokenContext<'_> {
-    /// Whether the token is a reserved keyword or a called name, as SQLQuack's fingerprint folds.
+    /// Whether the token is a reserved keyword or a called name, as SQLBabel's fingerprint folds.
     pub(crate) fn is_foldable(&self, dialect: &str) -> bool {
         let raw = self.raws[self.index].as_str();
         is_unquoted_word(raw)

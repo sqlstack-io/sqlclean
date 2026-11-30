@@ -9,7 +9,7 @@ pub fn parse_sql(
     max_function_call_depth: Option<usize>,
 ) -> Result<ParsedSql, String> {
     let Some(parsed) = crate::dialects::main::lint_dialect::lint_dialect(dialect)? else {
-        return Err(format!("SQLQuack does not parse the {dialect} dialect yet"));
+        return Err(format!("SQLBabel does not parse the {dialect} dialect yet"));
     };
     crate::lint::_helpers::parsing::parse(
         sql,
@@ -17,7 +17,7 @@ pub fn parse_sql(
         (
             None,
             max_function_call_depth,
-            sqlquack_syntax::CallMode::QueriesLocated,
+            sqlbabel_syntax::CallMode::QueriesLocated,
         ),
     )
 }

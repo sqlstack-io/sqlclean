@@ -1,7 +1,7 @@
 //! `native_statements`: the statements of SQL from a dialect's own strict parser.
 
-use sqlquack_syntax::guard::main::enforce_ast::enforce_ast;
-use sqlquack_syntax::{ComplexityGuardOptions, Expression, ParseOptions};
+use sqlbabel_syntax::guard::main::enforce_ast::enforce_ast;
+use sqlbabel_syntax::{ComplexityGuardOptions, Expression, ParseOptions};
 
 use crate::dialects::_helpers::parse_errors::{parse_error, uncovered};
 use crate::dialects::types::StrictParse;

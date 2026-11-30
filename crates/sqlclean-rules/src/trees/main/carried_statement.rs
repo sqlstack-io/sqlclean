@@ -1,6 +1,6 @@
 //! `carried_statement`: the statement another explains or prepares.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 /// The statement `statement` explains, describes or prepares, whose WITH is as much at the top as its own.
 pub(crate) fn carried_statement(statement: &Expression) -> Option<&Expression> {

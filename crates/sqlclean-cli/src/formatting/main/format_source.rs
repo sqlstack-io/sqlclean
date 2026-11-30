@@ -17,7 +17,7 @@ pub fn format_source(
     let characters: Vec<char> = text.chars().collect();
     let Some(mut boundaries) = statement_ends(text, dialect, Some(max_function_call_depth))? else {
         return Ok(Formatted::Unavailable(format!(
-            "SQL formatting is unavailable for the {dialect} dialect: SQLQuack does not parse it yet"
+            "SQL formatting is unavailable for the {dialect} dialect: SQLBabel does not parse it yet"
         )));
     };
     if let Some(last) = boundaries.last_mut() {

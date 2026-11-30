@@ -1,7 +1,7 @@
 //! The three narrow views of the text: terminators, literal lengths and comments, none of which can rebuild structure.
 
 use sqlclean_rules::models::{CommentPlacement, StringLiteral, Terminator};
-use sqlquack_syntax::tokens::models::{Token, TokenType};
+use sqlbabel_syntax::tokens::models::{Token, TokenType};
 
 use crate::lint::_helpers::rule_edits::char_slice;
 

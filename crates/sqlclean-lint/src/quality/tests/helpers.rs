@@ -134,7 +134,7 @@ pub(crate) fn wide_cte_chain(cte_count: usize, column_count: usize) -> String {
     )
 }
 
-/// Whether lint reports `dialect` as unavailable, because SQLQuack does not parse it yet.
+/// Whether lint reports `dialect` as unavailable, because SQLBabel does not parse it yet.
 pub(crate) fn lint_unavailable(dialect: &str) -> Result<bool, String> {
     let request: Value = json!({ "version": 1, "sql": "SELECT 1", "dialect": dialect });
     let response: Value = serde_json::from_str(&lint_json(&request.to_string())?)

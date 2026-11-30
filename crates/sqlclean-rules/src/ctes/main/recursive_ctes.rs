@@ -1,6 +1,6 @@
 //! `recursive_ctes`: SQLCLEAN037's recursive WITHs.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use crate::models::{RuleFinding, RuleInput};
 use crate::trees::main::statement_nodes::statement_nodes;

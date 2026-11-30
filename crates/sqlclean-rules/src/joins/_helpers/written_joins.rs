@@ -1,7 +1,7 @@
 //! The joins a FROM clause writes.
 
-use sqlquack_syntax::expressions::queries::models::{JoinKind, Select};
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::queries::models::{JoinKind, Select};
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 /// Whether the FROM clause writes a join, which binds tighter than its commas.
 pub(crate) fn has_explicit_join(select: &Select) -> bool {

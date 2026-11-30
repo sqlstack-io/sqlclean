@@ -1,6 +1,6 @@
 //! `mixed_references`: SQLCLEAN011's clauses that mix positions and names.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use crate::clauses::_helpers::orders::query_order;
 use crate::models::{RuleFinding, RuleInput};

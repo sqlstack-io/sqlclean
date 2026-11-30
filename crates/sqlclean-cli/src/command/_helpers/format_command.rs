@@ -66,7 +66,7 @@ pub(crate) fn run(config: &Config, arguments: &FormatArgs) -> Result<u8, String>
         stderr,
         "{changed} file(s) {verb}, {unchanged} file(s) already formatted{}.",
         if unavailable > 0 {
-            format!(", {unavailable} file(s) in a dialect SQLQuack does not format yet")
+            format!(", {unavailable} file(s) in a dialect SQLBabel does not format yet")
         } else {
             String::new()
         }

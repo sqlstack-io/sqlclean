@@ -1,7 +1,7 @@
 //! `clauses_around`: the clauses around a query.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::queries::models::Subquery;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::queries::models::Subquery;
 
 /// The clause expressions of the unaliased subquery nodes around `expression`'s query.
 pub(crate) fn clauses_around(expression: &Expression) -> Vec<&Expression> {

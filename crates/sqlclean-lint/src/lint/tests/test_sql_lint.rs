@@ -1835,7 +1835,7 @@ fn given_ceremonial_select_context_when_linting_terminal_shape_then_rule_035_all
 }
 
 #[test]
-#[ignore = "lint is unavailable for tsql until SQLQuack parses it"]
+#[ignore = "lint is unavailable for tsql until SQLBabel parses it"]
 fn given_tsql_bare_union_when_linting_then_diagnostic_has_no_invalid_fix() -> Result<(), String> {
     let test_cases = [test_types::DialectLintRuleTestCase {
         description: "T-SQL bare UNION is diagnosed without an invalid fix",
@@ -1894,14 +1894,14 @@ fn given_unknown_rule_when_linting_then_request_is_rejected() -> Result<(), Stri
 }
 
 #[test]
-fn given_dialect_sqlquack_does_not_parse_when_linting_then_lint_is_unavailable_not_clean()
+fn given_dialect_sqlbabel_does_not_parse_when_linting_then_lint_is_unavailable_not_clean()
 -> Result<(), String> {
     let test_cases = [
         test_types::UnavailableDialectTestCase {
-            description: "a known dialect without a SQLQuack parser is unavailable, not clean",
+            description: "a known dialect without a SQLBabel parser is unavailable, not clean",
             dialect: "tsql",
             expected_unavailable: Some(
-                "SQL lint is unavailable for the tsql dialect: SQLQuack does not parse it yet",
+                "SQL lint is unavailable for the tsql dialect: SQLBabel does not parse it yet",
             ),
             expected_diagnostics: 0,
         },

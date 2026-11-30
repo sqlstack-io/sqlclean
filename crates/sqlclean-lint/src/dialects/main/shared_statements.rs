@@ -1,7 +1,7 @@
 //! `shared_statements`: the statements of SQL as the shared parser reads a dialect.
 
-use sqlquack_parse::parse_statements_with;
-use sqlquack_syntax::{CallMode, Dialect, Expression, ParseOptions};
+use sqlbabel_parse::parse_statements_with;
+use sqlbabel_syntax::{CallMode, Dialect, Expression, ParseOptions};
 
 /// The statements of `sql` in `dialect` under `options`' guards, or why the shared parser refused it.
 pub(crate) fn shared_statements(

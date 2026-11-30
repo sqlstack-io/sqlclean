@@ -59,14 +59,14 @@ fn given_excessive_function_depth_when_linting_then_complexity_guard_rejects_it(
             depth: 300,
             max_function_call_depth: Some(1000),
             expected_error_end: "max_function_call_depth: the function-call depth limit must be \
-                between 1 and 512, SQLQuack's fixed nesting ceiling, not 1000",
+                between 1 and 512, SQLBabel's fixed nesting ceiling, not 1000",
         },
         test_types::FunctionDepthFailureTestCase {
             description: "at the ceiling of 512, 600 nested calls are refused, naming it as fixed",
             depth: 600,
             max_function_call_depth: Some(512),
             expected_error_end: "E_GUARD_NESTING_DEPTH_EXCEEDED: value 513 exceeds configured \
-                limit 512; 512 is SQLQuack's fixed nesting ceiling, which no setting raises",
+                limit 512; 512 is SQLBabel's fixed nesting ceiling, which no setting raises",
         },
     ];
     for test_case in test_cases {
@@ -102,7 +102,7 @@ fn given_a_call_depth_limit_when_parsing_sql_then_the_limit_applies() {
             depth: 300,
             max_function_call_depth: Some(1000),
             expected_outcome_end: "the function-call depth limit must be between 1 and 512, \
-                SQLQuack's fixed nesting ceiling, not 1000",
+                SQLBabel's fixed nesting ceiling, not 1000",
         },
     ];
     for test_case in test_cases {
@@ -245,7 +245,7 @@ fn given_a_call_depth_limit_in_each_linted_dialect_when_linting_then_it_is_the_e
             description: "the ceiling of 512 refuses 513 nested calls, naming it as fixed",
             depth: 513,
             max_function_call_depth: Some(512),
-            expected_outcome_end: "value 513 exceeds configured limit 512; 512 is SQLQuack's \
+            expected_outcome_end: "value 513 exceeds configured limit 512; 512 is SQLBabel's \
                 fixed nesting ceiling, which no setting raises",
         },
     ];

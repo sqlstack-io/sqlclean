@@ -1,6 +1,6 @@
 //! `duplicate_cte_names`: SQLCLEAN046's names given twice in one WITH.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use crate::models::{RuleFinding, RuleInput};
 use crate::names::main::repeated_names::repeated_names;

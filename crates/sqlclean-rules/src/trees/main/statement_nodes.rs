@@ -1,6 +1,6 @@
 //! `statement_nodes`: every node of the statements a Rule is handed.
 
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::models::RuleInput;
 

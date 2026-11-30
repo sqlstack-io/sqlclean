@@ -1,7 +1,7 @@
 //! What the readings of a tree return.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::names::models::Star;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::names::models::Star;
 
 /// One projection of a select list.
 #[derive(Debug)]

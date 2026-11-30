@@ -6,7 +6,7 @@ use serde::Serialize;
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize)]
 pub struct FileFacts {
     pub statements: Vec<StatementFacts>,
-    /// Why there are no facts: SQLQuack does not parse the dialect yet, as lint reports; absent otherwise.
+    /// Why there are no facts: SQLBabel does not parse the dialect yet, as lint reports; absent otherwise.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub unavailable: Option<String>,
 }

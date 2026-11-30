@@ -136,7 +136,7 @@ DEFAULT_LIMIT_REFUSAL: str = "value 257 exceeds configured limit 256; raise max_
             expected_codes=("SQLCLEAN038",),
         ),
         CheckTestCase(
-            description="a dialect SQLQuack does not parse is a notice that never fails the check",
+            description="a dialect SQLBabel does not parse is a notice that never fails the check",
             config=MYSQL_FILES,
             files={
                 "mysql/q.sql": "select a.id from a where a.x = null\n",
@@ -506,7 +506,7 @@ def test_given_deeply_nested_calls_when_formatting_then_the_configured_depth_bou
             expected_files={"mysql/q.sql": "select 1;select 2\n"},
         ),
         RewriteTestCase(
-            description="fix leaves a dialect SQLQuack does not parse unchanged and passes",
+            description="fix leaves a dialect SQLBabel does not parse unchanged and passes",
             config=MYSQL_FILES,
             files={"mysql/q.sql": "select a.id from a, b\n"},
             arguments=("fix",),
