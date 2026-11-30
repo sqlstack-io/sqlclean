@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.4](https://github.com/sqlstack-io/sqlclean/compare/v0.12.3...v0.12.4) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** read SQL with SQLBabel 0.41.0 ([#111](https://github.com/sqlstack-io/sqlclean/issues/111)) ([6ba652c](https://github.com/sqlstack-io/sqlclean/commit/6ba652cb9e3d80e31e9e08e36d2f25858bc50063))
+
 ## [0.12.3](https://github.com/sqlstack-io/sqlclean/compare/v0.12.2...v0.12.3) (2026-11-30)
 
 
