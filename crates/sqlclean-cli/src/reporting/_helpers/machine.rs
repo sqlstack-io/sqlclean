@@ -2,6 +2,7 @@
 
 use serde_json::{Value, json};
 
+use crate::checking::constants::HELD_NOTICE;
 use crate::checking::models::CheckOutcome;
 use crate::reporting::models::LocatedFinding;
 
@@ -15,11 +16,13 @@ pub(crate) fn render_json(outcome: &CheckOutcome, located: &[LocatedFinding]) ->
         "findings": located,
         "stale_exceptions": outcome.stale_exceptions,
         "unavailable": outcome.unavailable,
+        "held": outcome.held,
         "summary": {
             "findings": located.len(),
             "fixable": located.iter().filter(|finding| finding.fix.is_some()).count(),
             "stale_exceptions": outcome.stale_exceptions.len(),
             "unavailable": outcome.unavailable.len(),
+            "held": outcome.held.len(),
         },
     });
     format!("{report:#}\n")
@@ -70,7 +73,14 @@ pub(crate) fn render_sarif(outcome: &CheckOutcome, located: &[LocatedFinding]) -
                     "level": "warning",
                     "message": { "text": file.reason },
                     "locations": [{ "physicalLocation": { "artifactLocation": { "uri": file.path } } }],
-                })).collect::<Vec<Value>>(),
+                })).chain(outcome.held.iter().map(|held| json!({
+                    "level": "note",
+                    "message": { "text": format!("{HELD_NOTICE} `{}`; its findings carry no fix", held.form) },
+                    "locations": [{ "physicalLocation": {
+                        "artifactLocation": { "uri": held.path },
+                        "region": { "startLine": held.line },
+                    } }],
+                }))).collect::<Vec<Value>>(),
             }],
         }],
     });

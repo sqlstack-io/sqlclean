@@ -2,9 +2,9 @@
 
 use std::collections::{HashMap, HashSet};
 
-use sqlquack_syntax::expressions::names::models::Literal;
-use sqlquack_syntax::expressions::queries::models::{Select, Subquery};
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::names::models::Literal;
+use sqlbabel_syntax::expressions::queries::models::{Select, Subquery};
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::models::{DialectFacts, RuleInput};
 use crate::trees::main::is_aggregate::is_aggregate;

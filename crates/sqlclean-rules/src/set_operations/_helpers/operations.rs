@@ -1,7 +1,7 @@
 //! The branches either side of a set operator.
 
-use sqlquack_syntax::traversal::models::SetOperation;
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::traversal::models::SetOperation;
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::models::{RuleFinding, RuleInput};
 

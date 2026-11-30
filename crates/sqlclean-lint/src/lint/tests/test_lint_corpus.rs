@@ -1,4 +1,4 @@
-//! Every finding over the lint corpus is one that was accepted: a change, a SQLQuack bump's included, is accepted explicitly.
+//! Every finding over the lint corpus is one that was accepted: a change, a SQLBabel bump's included, is accepted explicitly.
 
 use crate::lint::tests::helpers::{change_report, corpus_changes};
 use crate::lint::tests::test_types::LintCorpusTestCase;

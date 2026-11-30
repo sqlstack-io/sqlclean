@@ -1,8 +1,8 @@
 //! `null_not_ins`: SQLCLEAN019's NOT IN lists that hold NULL.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::operators::models::In;
-use sqlquack_syntax::tokens::models::Span;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::operators::models::In;
+use sqlbabel_syntax::tokens::models::Span;
 
 use crate::models::{RuleFinding, RuleInput};
 use crate::trees::main::statement_nodes::statement_nodes;

@@ -1,8 +1,8 @@
 //! What limits the rows a write changes.
 
-use sqlquack_syntax::expressions::queries::models::Join;
-use sqlquack_syntax::expressions::statements::models::{Delete, Update};
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::queries::models::Join;
+use sqlbabel_syntax::expressions::statements::models::{Delete, Update};
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 /// Whether a WHERE, LIMIT or join on the target limits an UPDATE; a join inside FROM cannot read it.
 pub(crate) fn update_is_limited(update: &Update) -> bool {

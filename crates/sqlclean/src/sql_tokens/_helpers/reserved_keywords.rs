@@ -3,7 +3,7 @@
 use std::collections::HashSet;
 use std::sync::LazyLock;
 
-use sqlquack_fingerprint::FingerprintDialect;
+use sqlbabel_fingerprint::FingerprintDialect;
 
 static BIGQUERY: LazyLock<HashSet<String>> =
     LazyLock::new(|| keyword_set(include_str!("../reserved_keywords/bigquery.txt")));
@@ -12,7 +12,7 @@ static TSQL: LazyLock<HashSet<String>> =
 static DATABRICKS: LazyLock<HashSet<String>> =
     LazyLock::new(|| keyword_set(include_str!("../reserved_keywords/databricks.txt")));
 
-/// Whether the upper-cased word is reserved in `dialect`; unlisted dialects use SQLQuack's generic list.
+/// Whether the upper-cased word is reserved in `dialect`; unlisted dialects use SQLBabel's generic list.
 pub(crate) fn is_reserved_keyword(dialect: &str, upper_word: &str) -> bool {
     let keywords: &HashSet<String> = match dialect {
         "bigquery" => &BIGQUERY,
@@ -21,7 +21,7 @@ pub(crate) fn is_reserved_keyword(dialect: &str, upper_word: &str) -> bool {
         _ => {
             let fingerprint =
                 FingerprintDialect::from_name(dialect).unwrap_or(FingerprintDialect::Generic);
-            return sqlquack_fingerprint::is_reserved_keyword(fingerprint, upper_word);
+            return sqlbabel_fingerprint::is_reserved_keyword(fingerprint, upper_word);
         }
     };
     keywords.contains(upper_word)

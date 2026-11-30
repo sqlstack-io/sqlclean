@@ -1,7 +1,7 @@
 //! The CROSS JOINs of a statement, each with the relation it starts from and the CTE it is in.
 
-use sqlquack_syntax::expressions::queries::models::{Join, JoinKind};
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::queries::models::{Join, JoinKind};
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::models::JoinedName;
 

@@ -1,7 +1,7 @@
 //! `node_joins`: the joins a node owns, a write's included.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::queries::models::Join;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::queries::models::Join;
 
 /// The joins written directly on `node`.
 pub(crate) fn node_joins(node: &Expression) -> Vec<&Join> {

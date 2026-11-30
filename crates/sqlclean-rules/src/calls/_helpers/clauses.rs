@@ -1,7 +1,7 @@
 //! The clauses that run before aggregates and windows are computed.
 
-use sqlquack_syntax::tokens::models::Span;
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::tokens::models::Span;
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::models::{DialectFacts, RuleFinding};
 use crate::trees::main::call_name::call_name;

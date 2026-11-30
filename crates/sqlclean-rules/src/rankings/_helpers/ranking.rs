@@ -2,10 +2,10 @@
 
 use std::collections::{HashMap, HashSet};
 
-use sqlquack_syntax::expressions::functions::models::WindowFunction;
-use sqlquack_syntax::expressions::queries::models::{NamedWindow, Over, Select};
-use sqlquack_syntax::tokens::models::Span;
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::functions::models::WindowFunction;
+use sqlbabel_syntax::expressions::queries::models::{NamedWindow, Over, Select};
+use sqlbabel_syntax::tokens::models::Span;
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::queries::main::lower::lower;
 use crate::trees::main::call_name::call_name;

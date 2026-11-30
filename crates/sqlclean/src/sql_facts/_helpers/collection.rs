@@ -1,9 +1,9 @@
 //! Walk each parsed statement once and collect its structural facts.
 
-use sqlquack_syntax::expressions::names::models::{Column, Identifier, TableRef};
-use sqlquack_syntax::expressions::queries::models::{Cte, Join, JoinedTable, With};
-use sqlquack_syntax::tokens::models::{Span, Token, TokenType};
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::names::models::{Column, Identifier, TableRef};
+use sqlbabel_syntax::expressions::queries::models::{Cte, Join, JoinedTable, With};
+use sqlbabel_syntax::tokens::models::{Span, Token, TokenType};
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::sql_facts::_helpers::statements::{StatementTokens, statement_token_ranges};
 use crate::sql_facts::_helpers::tokens::{
@@ -82,7 +82,7 @@ pub(crate) fn statement_ends(
 
 /// Where each statement of the batch ends, in characters, as SQL Server's own parser reads it; the whole text when the parser refuses it, so formatting reports why.
 fn sqlserver_statement_ends(sql: &str) -> Vec<usize> {
-    let ranges = sqlquack_syntax_sqlserver::parse_strict(sql)
+    let ranges = sqlbabel_syntax_sqlserver::parse_strict(sql)
         .map(|parsed| parsed.ranges)
         .unwrap_or_default();
     let ends: Vec<usize> = ranges
@@ -96,7 +96,7 @@ fn sqlserver_statement_ends(sql: &str) -> Vec<usize> {
     }
 }
 
-/// Why facts are unavailable for `dialect`: lint's own answer for a dialect SQLQuack does not parse yet, asked with a statement every parsed dialect reads, since some refuse empty input.
+/// Why facts are unavailable for `dialect`: lint's own answer for a dialect SQLBabel does not parse yet, asked with a statement every parsed dialect reads, since some refuse empty input.
 fn unavailable(dialect: &str) -> Result<Option<String>, String> {
     let probe: LintResponse = lint(LintRequest {
         version: LINT_API_VERSION,
@@ -107,7 +107,7 @@ fn unavailable(dialect: &str) -> Result<Option<String>, String> {
     })?;
     Ok(probe.unavailable.map(|_| {
         format!(
-            "SQL facts are unavailable for the {dialect} dialect: SQLQuack does not parse it yet"
+            "SQL facts are unavailable for the {dialect} dialect: SQLBabel does not parse it yet"
         )
     }))
 }

@@ -1,8 +1,8 @@
 //! Wildcards in a select list, and where their asterisk is written.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::names::models::Star;
-use sqlquack_syntax::tokens::models::Span;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::names::models::Star;
+use sqlbabel_syntax::tokens::models::Span;
 
 use crate::trees::main::unwrapped::unwrapped;
 

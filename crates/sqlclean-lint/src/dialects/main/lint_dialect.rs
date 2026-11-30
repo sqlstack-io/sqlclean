@@ -3,7 +3,7 @@
 use crate::lint::constants::UNPARSED_DIALECTS;
 use crate::lint::models::LintDialect;
 
-/// The SQLQuack dialect `name` names; `None` for a known dialect SQLQuack does not parse yet.
+/// The SQLBabel dialect `name` names; `None` for a known dialect SQLBabel does not parse yet.
 pub(crate) fn lint_dialect(name: &str) -> Result<Option<LintDialect>, String> {
     let lower = name.to_ascii_lowercase();
     match lower.as_str() {

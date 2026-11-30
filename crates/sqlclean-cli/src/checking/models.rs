@@ -59,11 +59,21 @@ pub struct StaleException {
     pub relation: Option<String>,
 }
 
-/// A file not checked because SQLQuack does not parse its dialect yet; a notice, not a problem.
+/// A file not checked because SQLBabel does not parse its dialect yet; a notice, not a problem.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct UnavailableFile {
     pub path: String,
     pub reason: String,
+}
+
+/// A statement linted without fixes, because SQLBabel has not reviewed the layout of its Databricks form yet; a notice, not a problem.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct HeldForm {
+    pub path: String,
+    /// The 1-based line the statement starts on.
+    pub line: usize,
+    /// SQLBabel's name for the form, such as `alter_column`.
+    pub form: String,
 }
 
 /// Every finding of one check, sorted by path, position and code.
@@ -71,8 +81,10 @@ pub struct UnavailableFile {
 pub struct CheckOutcome {
     pub findings: Vec<Finding>,
     pub stale_exceptions: Vec<StaleException>,
-    /// Files whose dialect has no SQLQuack parser, by path; they never fail the check.
+    /// Files whose dialect has no SQLBabel parser, by path; they never fail the check.
     pub unavailable: Vec<UnavailableFile>,
+    /// Statements linted without fixes because SQLBabel holds their form from layout; they never fail the check.
+    pub held: Vec<HeldForm>,
 }
 
 /// What a check evaluates beyond the configuration.

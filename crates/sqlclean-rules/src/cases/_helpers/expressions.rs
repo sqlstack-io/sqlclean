@@ -1,7 +1,7 @@
 //! The CASE expressions of the statements, and the values their branches give.
 
-use sqlquack_syntax::expressions::operators::models::Case;
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::operators::models::Case;
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::models::RuleInput;
 use crate::trees::main::unwrapped::unwrapped;

@@ -1,7 +1,7 @@
 //! `join_chains`: a SELECT's joins, each chain with the relation it starts from.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::queries::models::{Join, Select};
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::queries::models::{Join, Select};
 
 /// Every join chain of `select` with the relation it starts from, its own first, then nested ones.
 pub(crate) fn join_chains(select: &Select) -> Vec<(Option<&Expression>, &[Join])> {

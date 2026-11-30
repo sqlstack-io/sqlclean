@@ -52,6 +52,13 @@ CEILING_REFUSAL: str = "value 513 exceeds configured limit 512"
 LIMIT_64_REFUSAL: str = (
     "value 65 exceeds configured limit 64; raise max_function_call_depth, up to 512"
 )
+DATABRICKS: str = 'dialect = "databricks"\n'
+HELD_ONLY: str = "ALTER TABLE   t ALTER COLUMN i SET DEFAULT 10;\n"
+HELD_AND_FIXABLE: str = (
+    "select a  from t where b = NULL;\n\n"
+    "ALTER TABLE   integers ALTER COLUMN i SET DEFAULT 10;\n"
+    "INSERT OVERWRITE DIRECTORY 'x'  SELECT   a FROM t WHERE b = NULL;\n"
+)
 DEFAULT_LIMIT_REFUSAL: str = "value 257 exceeds configured limit 256; raise max_function_call_depth"
 
 
@@ -136,7 +143,7 @@ DEFAULT_LIMIT_REFUSAL: str = "value 257 exceeds configured limit 256; raise max_
             expected_codes=("SQLCLEAN038",),
         ),
         CheckTestCase(
-            description="a dialect SQLQuack does not parse is a notice that never fails the check",
+            description="a dialect SQLBabel does not parse is a notice that never fails the check",
             config=MYSQL_FILES,
             files={
                 "mysql/q.sql": "select a.id from a where a.x = null\n",
@@ -146,6 +153,27 @@ DEFAULT_LIMIT_REFUSAL: str = "value 257 exceeds configured limit 256; raise max_
             expected_exit=0,
             expected_codes=(),
             expected_unavailable=("mysql/q.sql",),
+        ),
+        CheckTestCase(
+            description="a Databricks form SQLBabel holds from layout is a notice that never fails the check",
+            config=DATABRICKS,
+            files={"models/q.sql": HELD_ONLY},
+            arguments=(),
+            expected_exit=0,
+            expected_codes=(),
+            expected_held=("models/q.sql:1:alter_column",),
+        ),
+        CheckTestCase(
+            description="findings in a held Databricks form are reported beside the other statements'",
+            config=DATABRICKS,
+            files={"models/q.sql": HELD_AND_FIXABLE},
+            arguments=(),
+            expected_exit=1,
+            expected_codes=("SQLCLEAN001", "SQLCLEAN001"),
+            expected_held=(
+                "models/q.sql:3:alter_column",
+                "models/q.sql:4:insert_overwrite_directory_hive",
+            ),
         ),
         CheckTestCase(
             description="a file saved with a byte order mark is checked as its SQL",
@@ -193,6 +221,10 @@ def test_given_project_when_checking_then_reports_findings_and_exit_status(
         tuple(stale["relation"] for stale in report["stale_exceptions"]) == test_case.expected_stale
     )
     assert tuple(file["path"] for file in report["unavailable"]) == test_case.expected_unavailable
+    assert (
+        tuple(f"{held['path']}:{held['line']}:{held['form']}" for held in report["held"])
+        == test_case.expected_held
+    )
 
 
 @pytest.mark.parametrize(
@@ -506,7 +538,7 @@ def test_given_deeply_nested_calls_when_formatting_then_the_configured_depth_bou
             expected_files={"mysql/q.sql": "select 1;select 2\n"},
         ),
         RewriteTestCase(
-            description="fix leaves a dialect SQLQuack does not parse unchanged and passes",
+            description="fix leaves a dialect SQLBabel does not parse unchanged and passes",
             config=MYSQL_FILES,
             files={"mysql/q.sql": "select a.id from a, b\n"},
             arguments=("fix",),
@@ -600,6 +632,34 @@ def test_given_deeply_nested_calls_when_formatting_then_the_configured_depth_bou
             arguments=("format",),
             expected_exit=0,
             expected_files={"models/q.sql": "SELECT a\nFROM t\n"},
+        ),
+        RewriteTestCase(
+            description="format keeps each statement in a held Databricks form as written",
+            config=DATABRICKS,
+            files={"models/q.sql": HELD_AND_FIXABLE},
+            arguments=("format",),
+            expected_exit=0,
+            expected_files={
+                "models/q.sql": (
+                    "SELECT a\nFROM t\nWHERE b = NULL;\n\n"
+                    "ALTER TABLE   integers ALTER COLUMN i SET DEFAULT 10;\n\n"
+                    "INSERT OVERWRITE DIRECTORY 'x'  SELECT   a FROM t WHERE b = NULL;\n"
+                )
+            },
+        ),
+        RewriteTestCase(
+            description="fix leaves a held Databricks form's finding unfixed and fixes the rest",
+            config=DATABRICKS,
+            files={"models/q.sql": HELD_AND_FIXABLE},
+            arguments=("fix", "--unsafe-fixes"),
+            expected_exit=1,
+            expected_files={
+                "models/q.sql": (
+                    "SELECT a\nFROM t\nWHERE b IS NULL;\n\n"
+                    "ALTER TABLE   integers ALTER COLUMN i SET DEFAULT 10;\n\n"
+                    "INSERT OVERWRITE DIRECTORY 'x'  SELECT   a FROM t WHERE b = NULL;\n"
+                )
+            },
         ),
         RewriteTestCase(
             description="format lays out BigQuery and PostgreSQL files",

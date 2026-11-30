@@ -1,6 +1,6 @@
 //! Where each statement of one SQL file ends, without collecting its facts.
 
-/// The end of each statement of `sql`, after its terminator, parsed within a call-depth limit (None: the default); `None` when SQLQuack does not parse `dialect` yet.
+/// The end of each statement of `sql`, after its terminator, parsed within a call-depth limit (None: the default); `None` when SQLBabel does not parse `dialect` yet.
 pub fn statement_ends(
     sql: &str,
     dialect: &str,

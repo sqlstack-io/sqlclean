@@ -17,6 +17,7 @@ class CheckTestCase:
     expected_codes: tuple[str, ...]
     expected_stale: tuple[str, ...] = ()
     expected_unavailable: tuple[str, ...] = ()
+    expected_held: tuple[str, ...] = ()
     command: str = "check"
 
 

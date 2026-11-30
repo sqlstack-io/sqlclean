@@ -1,7 +1,7 @@
 //! `columns`: the columns under a node.
 
-use sqlquack_syntax::expressions::names::models::Column;
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::names::models::Column;
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 /// Every column under `expression`.
 pub(crate) fn columns(expression: &Expression) -> Vec<&Column> {

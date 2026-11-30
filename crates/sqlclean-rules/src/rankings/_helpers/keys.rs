@@ -2,10 +2,10 @@
 
 use std::collections::HashMap;
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::names::models::Literal;
-use sqlquack_syntax::expressions::queries::models::JoinKind;
-use sqlquack_syntax::expressions::queries::models::Select;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::names::models::Literal;
+use sqlbabel_syntax::expressions::queries::models::JoinKind;
+use sqlbabel_syntax::expressions::queries::models::Select;
 
 use crate::models::RuleInput;
 use crate::queries::main::columns::columns;
@@ -179,7 +179,7 @@ fn key_within(key: &InputKey, columns: &[&str]) -> bool {
 
 /// `(right column, left column)` pairs equated by a join's ON or USING condition.
 fn join_equalities(
-    join: &sqlquack_syntax::expressions::queries::models::Join,
+    join: &sqlbabel_syntax::expressions::queries::models::Join,
     right_alias: &str,
 ) -> Vec<(String, String)> {
     let mut pairs: Vec<(String, String)> = join

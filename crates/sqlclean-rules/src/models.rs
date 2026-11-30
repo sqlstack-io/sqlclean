@@ -2,9 +2,9 @@
 
 use std::collections::{HashMap, HashSet};
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::names::models::Identifier;
-use sqlquack_syntax::tokens::models::Span;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::names::models::Identifier;
+use sqlbabel_syntax::tokens::models::Span;
 
 /// All a tree Rule reads: the located statements, without their SQL or tokens.
 #[derive(Clone, Copy, Debug)]

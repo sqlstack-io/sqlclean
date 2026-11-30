@@ -2,11 +2,11 @@
 
 use std::collections::HashSet;
 
-use sqlquack_syntax::expressions::names::models::Column;
-use sqlquack_syntax::expressions::queries::models::Select;
-use sqlquack_syntax::tokens::models::Span;
-use sqlquack_syntax::traversal::models::QueryScope;
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::names::models::Column;
+use sqlbabel_syntax::expressions::queries::models::Select;
+use sqlbabel_syntax::tokens::models::Span;
+use sqlbabel_syntax::traversal::models::QueryScope;
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::models::RuleInput;
 use crate::relations::constants::{CONTEXT_VALUES, DATE_PART_CALLS, WILDCARD};

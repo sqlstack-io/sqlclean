@@ -1,6 +1,6 @@
 //! Function calls and literals, which the syntax tree does not locate, read from tokens.
 
-use sqlquack_syntax::tokens::models::{Token, TokenType};
+use sqlbabel_syntax::tokens::models::{Token, TokenType};
 
 use crate::sql_facts::models::{LiteralNode, NamedNode, StarNode};
 

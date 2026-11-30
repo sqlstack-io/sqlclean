@@ -1,11 +1,11 @@
 //! `duckdb_profile`: how lint reads DuckDB SQL.
 
-use sqlquack_syntax::Dialect;
+use sqlbabel_syntax::Dialect;
 
 use crate::dialects::main::shared_statements::shared_statements;
 use crate::dialects::main::shared_tokens::shared_tokens;
-use sqlquack_semantics::dialects::constants::DUCKDB;
-use sqlquack_semantics::dialects::types::DialectProfile;
+use sqlbabel_semantics::dialects::constants::DUCKDB;
+use sqlbabel_semantics::dialects::types::DialectProfile;
 
 use crate::dialects::models::LintProfile;
 

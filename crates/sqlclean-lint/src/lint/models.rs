@@ -4,8 +4,8 @@ use std::collections::{HashMap, HashSet};
 use sqlclean_rules::models::{MacroOutput, RuleInput};
 
 use serde::{Deserialize, Serialize};
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::tokens::models::Token;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::tokens::models::Token;
 
 /// A dialect lint reads, named by the parser that reads it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -18,12 +18,24 @@ pub enum LintDialect {
     Databricks,
 }
 
+/// A statement SQLBabel reads as a tree but holds from layout until it reviews its form: lint reports its findings without fixes, and `fix` and `format` leave it as written.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct HeldStatement {
+    /// SQLBabel's name for the held form, such as `alter_column` or `create_function`.
+    pub form: &'static str,
+    /// Where the statement starts and ends, in characters.
+    pub start: usize,
+    pub end: usize,
+}
+
 /// SQL text tokenized and parsed under one dialect.
 #[derive(Debug)]
 pub struct ParsedSql {
     pub dialect: LintDialect,
     pub tokens: Vec<Token>,
     pub statements: Vec<Expression>,
+    /// The statements read as trees though SQLBabel holds them from layout.
+    pub held: Vec<HeldStatement>,
 }
 
 #[derive(Debug, Default, Deserialize)]
@@ -97,9 +109,12 @@ pub struct SqlMacroOutput {
 pub struct LintResponse {
     pub version: u32,
     pub diagnostics: Vec<LintDiagnostic>,
-    /// Why no Rule ran, for a dialect SQLQuack does not parse yet; absent when the SQL was linted.
+    /// Why no Rule ran, for a dialect SQLBabel does not parse yet; absent when the SQL was linted.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub unavailable: Option<String>,
+    /// Statements linted from their tree whose findings carry no fix until SQLBabel reviews their layout.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub held: Vec<HeldStatement>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]

@@ -1,6 +1,6 @@
 //! `nested_else_cases`: SQLCLEAN031's CASEs that are an ELSE's whole value.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use crate::cases::_helpers::expressions::case_expressions;
 use crate::models::{RuleFinding, RuleInput};

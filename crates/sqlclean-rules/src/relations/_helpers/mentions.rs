@@ -1,7 +1,7 @@
 //! The names that can refer to a relation.
 
-use sqlquack_syntax::expressions::queries::models::Join;
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::queries::models::Join;
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 /// Whether any node under `root` could refer to the relation named `name`.
 pub(crate) fn mentions(root: &Expression, name: &str) -> bool {

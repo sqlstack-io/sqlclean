@@ -1,7 +1,7 @@
 //! Whether groups are already the output.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::queries::models::Select;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::queries::models::Select;
 
 pub(crate) fn is_redundant(select: &Select) -> bool {
     let Some(group) = &select.group_by else {

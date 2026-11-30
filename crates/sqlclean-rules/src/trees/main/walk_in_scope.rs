@@ -1,6 +1,6 @@
 //! `walk_in_scope`: the nodes of one query scope, depth first, without entering the scopes nested in it.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use crate::trees::_helpers::scope::{opens_scope, scope_children};
 

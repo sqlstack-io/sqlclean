@@ -1,6 +1,6 @@
 //! `unwrapped`: what an expression holds.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 /// `expression` without the parentheses and comments around it.
 pub(crate) fn unwrapped(mut expression: &Expression) -> &Expression {

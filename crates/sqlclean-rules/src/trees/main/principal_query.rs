@@ -1,6 +1,6 @@
 //! `principal_query`: the query a statement is or holds as its body.
 
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::trees::main::unwrapped::unwrapped;
 

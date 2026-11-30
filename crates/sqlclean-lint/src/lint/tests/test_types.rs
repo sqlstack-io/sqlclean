@@ -231,3 +231,13 @@ pub(crate) struct LintCorpusTestCase {
     /// The changed lines the corpus should show: none, once accepted.
     pub(crate) expected_changes: &'static [&'static str],
 }
+
+/// One Databricks text with statements SQLBabel holds from layout, and what linting it must give.
+pub(crate) struct HeldFormTestCase {
+    pub(crate) description: &'static str,
+    pub(crate) sql: &'static str,
+    /// Each held statement's form and character span.
+    pub(crate) expected_held: &'static [(&'static str, u64, u64)],
+    /// Each finding's code, start, and whether it carries a fix.
+    pub(crate) expected_findings: &'static [(&'static str, u64, bool)],
+}

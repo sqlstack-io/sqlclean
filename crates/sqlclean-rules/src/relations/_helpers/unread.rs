@@ -1,8 +1,8 @@
 //! Joins whose relation nothing reads.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::queries::models::{Join, JoinKind, Select};
-use sqlquack_syntax::traversal::models::QueryScope;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::queries::models::{Join, JoinKind, Select};
+use sqlbabel_syntax::traversal::models::QueryScope;
 
 use crate::models::RuleFinding;
 use crate::relations::_helpers::mentions::{join_mentions, mentions, node_mentions};

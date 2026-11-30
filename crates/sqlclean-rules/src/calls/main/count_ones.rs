@@ -1,7 +1,7 @@
 //! `count_ones`: SQLCLEAN017's counts of the constant 1.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::tokens::models::Span;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::tokens::models::Span;
 
 use crate::calls::constants::COUNT;
 use crate::calls::constants::ONE;

@@ -1,6 +1,6 @@
 //! `reversed_betweens`: SQLCLEAN052's BETWEEN bounds in the wrong order.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use crate::models::{RuleFinding, RuleInput};
 use crate::predicates::_helpers::bounds::is_reversed;

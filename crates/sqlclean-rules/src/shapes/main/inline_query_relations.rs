@@ -1,6 +1,6 @@
 //! `inline_query_relations`: SQLCLEAN039's queries written as relations.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use crate::models::{RuleFinding, RuleInput};
 use crate::shapes::_helpers::derived_tables::derived_tables;

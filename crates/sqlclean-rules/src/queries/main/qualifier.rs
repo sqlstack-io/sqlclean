@@ -1,6 +1,6 @@
 //! `qualifier`: the relation a column names.
 
-use sqlquack_syntax::expressions::names::models::Column;
+use sqlbabel_syntax::expressions::names::models::Column;
 
 use crate::queries::main::lower::lower;
 

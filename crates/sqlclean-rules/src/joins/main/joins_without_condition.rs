@@ -1,6 +1,6 @@
 //! `joins_without_condition`: SQLCLEAN003's joins.
 
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::joins::_helpers::conditions::{conditionless_finding, lacks_condition};
 use crate::models::{RuleFinding, RuleInput};

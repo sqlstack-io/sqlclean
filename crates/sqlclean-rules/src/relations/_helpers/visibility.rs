@@ -1,7 +1,7 @@
 //! The names a qualifier may use.
 
-use sqlquack_syntax::traversal::models::QueryScopes;
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::traversal::models::QueryScopes;
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::relations::constants::{CONFLICT_ROW, RULE_ROWS};
 use crate::trees::main::join_chains::join_chains;

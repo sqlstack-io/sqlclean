@@ -1,4 +1,4 @@
-//! SQLClean's engine: lint and quality Rules, statement facts and the formatter, all over SQLQuack.
+//! SQLClean's engine: lint and quality Rules, statement facts and the formatter, all over SQLBabel.
 
 #![forbid(unsafe_code)]
 

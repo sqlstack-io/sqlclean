@@ -1,6 +1,6 @@
 //! `unused_table_aliases`: SQLCLEAN023's aliases nothing reads.
 
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::models::{RuleFinding, RuleInput};
 use crate::relations::_helpers::aliases::unused_aliases;

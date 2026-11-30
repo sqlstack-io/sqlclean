@@ -1,6 +1,6 @@
 //! `parenthesized_distincts`: SQLCLEAN013's DISTINCT written like a function.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use crate::models::{RuleFinding, RuleInput};
 use crate::selects::_helpers::distincts::{call_distinct, select_distinct};

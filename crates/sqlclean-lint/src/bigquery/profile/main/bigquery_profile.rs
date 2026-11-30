@@ -6,8 +6,8 @@ use crate::bigquery::profile::constants::{
     AGGREGATE_CALLS, FOREIGN_AGGREGATE_CALLS, SINGLE_ARGUMENT_AGGREGATES,
 };
 use crate::dialects::main::native_statements::native_statements;
-use sqlquack_semantics::dialects::constants::BIGQUERY;
-use sqlquack_semantics::dialects::types::DialectProfile;
+use sqlbabel_semantics::dialects::constants::BIGQUERY;
+use sqlbabel_semantics::dialects::types::DialectProfile;
 
 use crate::dialects::models::LintProfile;
 

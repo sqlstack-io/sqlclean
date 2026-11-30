@@ -1,6 +1,6 @@
 //! `boolean_cases`: SQLCLEAN030's CASEs that only turn a condition into TRUE or FALSE.
 
-use sqlquack_syntax::tokens::models::Span;
+use sqlbabel_syntax::tokens::models::Span;
 
 use crate::cases::_helpers::expressions::{case_expressions, is_boolean};
 use crate::models::{Replacement, RuleEdit, RuleFinding, RuleInput};

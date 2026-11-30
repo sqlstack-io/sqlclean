@@ -1,9 +1,10 @@
 //! `native_statements`: the statements of SQL from a dialect's own strict parser.
 
-use sqlquack_syntax::guard::main::enforce_ast::enforce_ast;
-use sqlquack_syntax::{ComplexityGuardOptions, Expression, ParseOptions};
+use sqlbabel_syntax::guard::main::enforce_ast::enforce_ast;
+use sqlbabel_syntax::{ComplexityGuardOptions, ParseOptions};
 
 use crate::dialects::_helpers::parse_errors::{parse_error, uncovered};
+use crate::dialects::models::Statements;
 use crate::dialects::types::StrictParse;
 
 /// The statements `parse` reads from `sql`, refusing what that engine refuses and trees past `options`' AST depth.
@@ -11,8 +12,8 @@ pub(crate) fn native_statements(
     sql: &str,
     parse: StrictParse,
     options: &ParseOptions,
-) -> Result<Vec<Expression>, String> {
-    let statements: Vec<Expression> = parse(sql).map_err(|(position, message)| match message {
+) -> Result<Statements, String> {
+    let statements: Statements = parse(sql).map_err(|(position, message)| match message {
         Some(message) => parse_error(sql, position, &message),
         None => uncovered(sql, position),
     })?;
@@ -24,6 +25,6 @@ pub(crate) fn native_statements(
             .and_then(|guard| guard.max_ast_depth),
         ..Default::default()
     };
-    enforce_ast(&statements, &depth_only).map_err(|error| error.to_string())?;
+    enforce_ast(&statements.statements, &depth_only).map_err(|error| error.to_string())?;
     Ok(statements)
 }

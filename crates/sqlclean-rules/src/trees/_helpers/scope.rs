@@ -1,7 +1,7 @@
 //! Tree helpers: which nodes open a scope, and the children a scope walk visits.
 
-use sqlquack_syntax::expressions::queries::models::{OrderBy, Select};
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::queries::models::{OrderBy, Select};
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 /// Whether `expression` opens a nested scope: a CTE, a derived table, or a query.
 pub(crate) fn opens_scope(expression: &Expression) -> bool {

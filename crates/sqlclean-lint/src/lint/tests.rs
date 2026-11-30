@@ -6,6 +6,8 @@ mod cross_joins;
 mod empty_fixture_lint;
 #[path = "tests/test_function_depth.rs"]
 mod function_depth;
+#[path = "tests/test_held_forms.rs"]
+mod held_forms;
 #[path = "tests/helpers.rs"]
 mod helpers;
 #[path = "tests/test_join_predicates.rs"]

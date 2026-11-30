@@ -1,7 +1,7 @@
 //! `natural_joins`: SQLCLEAN051's NATURAL joins.
 
-use sqlquack_syntax::expressions::queries::models::{Join, JoinKind};
-use sqlquack_syntax::tokens::models::Span;
+use sqlbabel_syntax::expressions::queries::models::{Join, JoinKind};
+use sqlbabel_syntax::tokens::models::Span;
 
 use crate::models::{RuleFinding, RuleInput};
 use crate::trees::main::node_joins::node_joins;

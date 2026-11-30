@@ -1,7 +1,7 @@
 //! `misplaced_comments`: SQLCLEAN033's comments, which the tree leaves out, against the keywords it records.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::tokens::models::Span;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::tokens::models::Span;
 
 use crate::models::{CommentPlacement, RuleFinding, RuleInput};
 use crate::trees::main::statement_nodes::statement_nodes;

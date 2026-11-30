@@ -1,7 +1,7 @@
 //! `misnamed_final_ctes`: SQLCLEAN041's CTEs named against the `final` convention.
 
-use sqlquack_syntax::expressions::queries::models::With;
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::queries::models::With;
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::ctes::constants::FINAL;
 use crate::models::{RuleFinding, RuleInput};

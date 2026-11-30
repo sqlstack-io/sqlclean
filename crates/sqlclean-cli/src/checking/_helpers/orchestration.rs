@@ -11,10 +11,15 @@ use crate::checking::_helpers::catalogue::{builtin_rules, custom_rules, custom_s
 use crate::checking::_helpers::custom::{CustomEvaluation, custom_findings};
 use crate::checking::_helpers::exemptions::apply_exemptions;
 use crate::checking::_helpers::selection::selected_codes;
-use crate::checking::constants::{CUSTOM_RULE_PREFIX, PARSE_ERROR_CODE, UNAVAILABLE_CODE};
-use crate::checking::models::{CheckOptions, CheckOutcome, Finding, RuleInfo, UnavailableFile};
+use crate::checking::constants::{
+    CUSTOM_RULE_PREFIX, HELD_CODE, PARSE_ERROR_CODE, UNAVAILABLE_CODE,
+};
+use crate::checking::models::{
+    CheckOptions, CheckOutcome, Finding, HeldForm, RuleInfo, UnavailableFile,
+};
 use crate::config::models::Config;
 use crate::discovery::models::SourceFile;
+use crate::positions::models::LineIndex;
 
 const BUILTIN_RESULT_KEY: &str = "builtin";
 
@@ -59,9 +64,12 @@ pub(crate) fn check_sources(
         cache,
     );
     let mut cache: ResultCache = updated;
-    let (markers, mut findings): (Vec<Finding>, Vec<Finding>) = builtin
+    let (markers, findings): (Vec<Finding>, Vec<Finding>) = builtin
         .into_iter()
         .partition(|finding| finding.code == UNAVAILABLE_CODE);
+    let (held_markers, mut findings): (Vec<Finding>, Vec<Finding>) = findings
+        .into_iter()
+        .partition(|finding| finding.code == HELD_CODE);
     let unavailable: Vec<UnavailableFile> = markers
         .into_iter()
         .map(|marker| UnavailableFile {
@@ -91,6 +99,12 @@ pub(crate) fn check_sources(
         };
         findings.extend(custom_findings(&evaluation, &parsed, &mut cache)?);
     }
+    for finding in &mut findings {
+        if in_held_statement(finding, &held_markers) {
+            finding.edits.clear();
+            finding.fix = None;
+        }
+    }
     let checked: HashSet<String> = files.iter().map(|file| file.path.clone()).collect();
     let (mut kept, stale_exceptions) =
         apply_exemptions(findings, &config.rules, &checked, &selected)?;
@@ -109,7 +123,44 @@ pub(crate) fn check_sources(
         findings: kept,
         stale_exceptions,
         unavailable,
+        held: held_forms(files, &held_markers),
     })
+}
+
+/// Whether `finding`, or an edit of its fix, touches a statement SQLBabel holds from layout.
+fn in_held_statement(finding: &Finding, held: &[Finding]) -> bool {
+    let spans: Vec<(usize, usize)> = std::iter::once((finding.start, finding.end))
+        .chain(finding.edits.iter().map(|edit| (edit.start, edit.end)))
+        .collect();
+    held.iter()
+        .filter(|statement| statement.path == finding.path)
+        .any(|statement| touches(statement, &spans))
+}
+
+/// Whether any of the character spans `spans` overlaps `statement`; an empty span counts as its one character.
+fn touches(statement: &Finding, spans: &[(usize, usize)]) -> bool {
+    spans
+        .iter()
+        .any(|(start, end)| *start < statement.end && statement.start < (*end).max(start + 1))
+}
+
+/// Each held statement's notice, located by the line it starts on.
+fn held_forms(files: &[SourceFile], held: &[Finding]) -> Vec<HeldForm> {
+    let mut forms: Vec<HeldForm> = held.iter().map(|marker| held_form(files, marker)).collect();
+    forms.sort_by(|left, right| (&left.path, left.line).cmp(&(&right.path, right.line)));
+    forms
+}
+
+fn held_form(files: &[SourceFile], marker: &Finding) -> HeldForm {
+    let text: &str = files
+        .iter()
+        .find(|file| file.path == marker.path)
+        .map_or("", |file| file.text.as_str());
+    HeldForm {
+        path: marker.path.clone(),
+        line: LineIndex::new(text).line_column(marker.start).0,
+        form: marker.message.clone(),
+    }
 }
 
 /// Whether a selection can match custom Rules: an `XSQLCLEAN` code or a prefix of `XSQLCLEAN`.

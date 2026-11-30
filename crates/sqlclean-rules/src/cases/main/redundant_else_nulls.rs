@@ -1,6 +1,6 @@
 //! `redundant_else_nulls`: SQLCLEAN012's ELSE clauses that are NULL alone.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use crate::cases::_helpers::expressions::case_expressions;
 use crate::models::{Replacement, RuleEdit, RuleFinding, RuleInput};

@@ -1,6 +1,6 @@
 //! `implicit_inner_joins`: SQLCLEAN025's JOINs that leave INNER unsaid.
 
-use sqlquack_syntax::expressions::queries::models::{Join, JoinKind};
+use sqlbabel_syntax::expressions::queries::models::{Join, JoinKind};
 
 use crate::models::{Replacement, RuleEdit, RuleFinding, RuleInput};
 use crate::trees::main::node_joins::node_joins;

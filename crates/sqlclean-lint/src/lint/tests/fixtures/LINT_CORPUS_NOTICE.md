@@ -6,11 +6,11 @@ names where it comes from:
 
 | `source` | Origin | Licence |
 |---|---|---|
-| `postgresql-regress` | PostgreSQL 17.2's regression tests (`src/test/regress/sql` at tag `REL_17_2`), as SQLQuack's `corpora/polyglot-check/postgres_regress.json` split them | PostgreSQL License, below |
-| `sqllogictest` | sqllogictest (https://www.sqlite.org/sqllogictest), as SQLQuack's `corpora/polyglot-check/sqllogictest.json` selected them | MIT License, below; its author offers it under the GPL, BSD, MIT or CC0 licences and requires no attribution |
+| `postgresql-regress` | PostgreSQL 17.2's regression tests (`src/test/regress/sql` at tag `REL_17_2`), as SQLBabel's `corpora/polyglot-check/postgres_regress.json` split them | PostgreSQL License, below |
+| `sqllogictest` | sqllogictest (https://www.sqlite.org/sqllogictest), as SQLBabel's `corpora/polyglot-check/sqllogictest.json` selected them | MIT License, below; its author offers it under the GPL, BSD, MIT or CC0 licences and requires no attribution |
 | `sqlglot` | The test fixtures of sqlglot (https://github.com/tobymao/sqlglot) at v30.14.0, as extracted by polyglot's fixture tooling | MIT License, below |
 | `polyglot` | The tests of polyglot | MIT License, below |
-| `sqlquack-tests` | SQL written for SQLQuack's own tests (https://github.com/sqlstack-io/sqlquack) | Apache License 2.0, as this repository |
+| `sqlbabel-tests` | SQL written for SQLBabel's own tests (https://github.com/sqlstack-io/sqlbabel) | Apache License 2.0, as this repository |
 | `sqlclean-tests` | SQL written for SQLClean's own tests | Apache License 2.0, as this repository |
 
 No statement comes from a private project.

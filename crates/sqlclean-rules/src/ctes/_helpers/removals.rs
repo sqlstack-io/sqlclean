@@ -1,8 +1,8 @@
 //! The edit that removes one CTE.
 
-use sqlquack_syntax::expressions::queries::models::{Cte, With};
-use sqlquack_syntax::tokens::models::Span;
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::queries::models::{Cte, With};
+use sqlbabel_syntax::tokens::models::Span;
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::models::{Replacement, RuleEdit};
 

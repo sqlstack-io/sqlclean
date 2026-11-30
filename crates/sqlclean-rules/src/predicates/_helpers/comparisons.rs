@@ -1,7 +1,7 @@
 //! Comparisons with NULL.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::operators::models::BinaryOp;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::operators::models::BinaryOp;
 
 use crate::models::{Replacement, RuleEdit, RuleFinding};
 use crate::trees::main::unwrapped::unwrapped;

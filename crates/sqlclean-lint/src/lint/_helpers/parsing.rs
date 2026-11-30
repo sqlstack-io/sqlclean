@@ -2,16 +2,16 @@
 
 use std::collections::HashSet;
 
-use sqlquack_parse::parsing::constants::{MAX_CALL_DEPTH_CEILING, MAX_FUNCTION_CALL_DEPTH};
-use sqlquack_parse::parsing::main::call_depth_hint::call_depth_hint;
-use sqlquack_parse::parsing::main::checked_call_depth::checked_call_depth;
-use sqlquack_syntax::guard::main::enforce_lexed_tokens::enforce_lexed_tokens;
-use sqlquack_syntax::guard::main::has_function_call::has_function_call;
-use sqlquack_syntax::tokens::models::{Token, TokenType};
-use sqlquack_syntax::{CallMode, ComplexityGuardOptions, Expression, ExpressionWalk, ParseOptions};
+use sqlbabel_parse::parsing::constants::{MAX_CALL_DEPTH_CEILING, MAX_FUNCTION_CALL_DEPTH};
+use sqlbabel_parse::parsing::main::call_depth_hint::call_depth_hint;
+use sqlbabel_parse::parsing::main::checked_call_depth::checked_call_depth;
+use sqlbabel_syntax::guard::main::enforce_lexed_tokens::enforce_lexed_tokens;
+use sqlbabel_syntax::guard::main::has_function_call::has_function_call;
+use sqlbabel_syntax::tokens::models::{Token, TokenType};
+use sqlbabel_syntax::{CallMode, ComplexityGuardOptions, Expression, ExpressionWalk, ParseOptions};
 
 use crate::dialects::main::profile::profile;
-use crate::dialects::models::LintProfile;
+use crate::dialects::models::{LintProfile, Statements};
 use crate::lint::models::{LintDialect, ParsedSql};
 
 /// Tokenize and parse `sql`, reading a harness's `FROM <empty_relation>()` as a bare relation.
@@ -61,8 +61,8 @@ pub(crate) fn parse(
             ..Default::default()
         }),
     };
-    let statements: Vec<Expression> =
-        (profile.statements)(parse_text, &options, mode).map_err(|message| {
+    let Statements { statements, held } = (profile.statements)(parse_text, &options, mode)
+        .map_err(|message| {
             call_depth_hint(
                 message,
                 max_call_depth,
@@ -82,6 +82,7 @@ pub(crate) fn parse(
         dialect,
         tokens,
         statements,
+        held,
     })
 }
 

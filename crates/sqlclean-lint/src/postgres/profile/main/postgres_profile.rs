@@ -1,11 +1,11 @@
 //! `postgres_profile`: how lint reads PostgreSQL SQL.
 
-use sqlquack_syntax::Dialect;
+use sqlbabel_syntax::Dialect;
 
 use crate::dialects::main::native_statements::native_statements;
 use crate::dialects::main::shared_tokens::shared_tokens;
-use sqlquack_semantics::dialects::constants::POSTGRES;
-use sqlquack_semantics::dialects::types::DialectProfile;
+use sqlbabel_semantics::dialects::constants::POSTGRES;
+use sqlbabel_semantics::dialects::types::DialectProfile;
 
 use crate::dialects::models::LintProfile;
 use crate::postgres::profile::_helpers::strict::strict_parse;

@@ -1,9 +1,9 @@
 //! The step a body ends on.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::names::models::TableRef;
-use sqlquack_syntax::expressions::queries::models::{Select, With};
-use sqlquack_syntax::tokens::models::Span;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::names::models::TableRef;
+use sqlbabel_syntax::expressions::queries::models::{Select, With};
+use sqlbabel_syntax::tokens::models::Span;
 
 use crate::models::RuleInput;
 use crate::trees::main::principal_query::principal_query;
@@ -46,7 +46,7 @@ pub(crate) fn has_logic(select: &Select) -> bool {
     select
         .joins
         .iter()
-        .any(|join| join.kind != sqlquack_syntax::expressions::queries::models::JoinKind::Implicit)
+        .any(|join| join.kind != sqlbabel_syntax::expressions::queries::models::JoinKind::Implicit)
         || select
             .from
             .iter()

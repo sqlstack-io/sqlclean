@@ -2,8 +2,8 @@
 
 use crate::models::DialectFacts;
 use crate::trees::main::contains_aggregate::contains_aggregate;
-use sqlquack_syntax::expressions::queries::models::Select;
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::queries::models::Select;
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::outputs::constants::{
     DETERMINISTIC_SCALAR_FUNCTIONS, MIN_REMOVABLE_OUTPUTS, MULTI_ARGUMENT_SCALAR_FUNCTIONS,

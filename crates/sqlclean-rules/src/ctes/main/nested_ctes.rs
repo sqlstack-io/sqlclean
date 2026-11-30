@@ -1,7 +1,7 @@
 //! `nested_ctes`: SQLCLEAN036's WITHs inside a query.
 
-use sqlquack_syntax::expressions::queries::models::With;
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::expressions::queries::models::With;
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::models::{RuleFinding, RuleInput};
 use crate::trees::main::carried_statement::carried_statement;

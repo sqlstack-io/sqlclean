@@ -1,6 +1,6 @@
 //! `repeated_json_parses`: SQLCLEAN045's payloads parsed more than once in one SELECT.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use crate::calls::_helpers::json_parses::repeated_in_scope;
 use crate::models::{JsonParseFinding, RuleInput};

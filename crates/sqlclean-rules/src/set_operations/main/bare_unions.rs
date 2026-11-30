@@ -1,6 +1,6 @@
 //! `bare_unions`: SQLCLEAN008's UNIONs without ALL or DISTINCT.
 
-use sqlquack_syntax::{Expression, ExpressionWalk};
+use sqlbabel_syntax::{Expression, ExpressionWalk};
 
 use crate::models::{Replacement, RuleEdit, RuleFinding, RuleInput};
 

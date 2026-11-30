@@ -1,6 +1,6 @@
 //! `duplicate_output_aliases`: SQLCLEAN010's output names given twice.
 
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use crate::models::{RuleFinding, RuleInput};
 use crate::names::main::repeated_names::repeated_names;

@@ -1,7 +1,7 @@
 //! `selects`: every SELECT of the statements a Rule is handed.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::queries::models::Select;
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::queries::models::Select;
 
 use crate::models::RuleInput;
 use crate::trees::main::statement_nodes::statement_nodes;

@@ -1,6 +1,6 @@
 //! `resolved`: a name as the dialect resolves it.
 
-use sqlquack_syntax::expressions::names::models::Identifier;
+use sqlbabel_syntax::expressions::names::models::Identifier;
 
 use crate::models::DialectFacts;
 

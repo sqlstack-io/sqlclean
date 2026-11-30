@@ -1,6 +1,6 @@
 //! `repeated_names`: the names that repeat an earlier one.
 
-use sqlquack_syntax::expressions::names::models::Identifier;
+use sqlbabel_syntax::expressions::names::models::Identifier;
 
 use crate::models::{DialectFacts, RuleFinding};
 use crate::names::main::resolved::resolved;

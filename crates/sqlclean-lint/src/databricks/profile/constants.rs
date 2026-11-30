@@ -160,3 +160,13 @@ pub(crate) const SINGLE_ARGUMENT_AGGREGATES: [&str; 27] = [
     "var_samp",
     "variance",
 ];
+
+/// The forms SQLBabel reads as trees but holds from layout until it reviews them (its own `HELD_FORMS`, which it keeps to itself): lint reads them as trees, and nothing rewrites them.
+pub(crate) const HELD_FORMS: [&str; 6] = [
+    "alter_column",
+    "alter_connection",
+    "create_function",
+    "create_sql_function",
+    "insert_overwrite_directory_hive",
+    "query_tags",
+];

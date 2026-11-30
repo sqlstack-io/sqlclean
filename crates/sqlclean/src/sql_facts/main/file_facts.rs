@@ -2,7 +2,7 @@
 
 use crate::sql_facts::models::FileFacts;
 
-/// Each statement's structural facts within a call-depth limit (None: the default), or why they are unavailable for a dialect SQLQuack does not parse yet.
+/// Each statement's structural facts within a call-depth limit (None: the default), or why they are unavailable for a dialect SQLBabel does not parse yet.
 pub fn file_facts(
     sql: &str,
     dialect: &str,

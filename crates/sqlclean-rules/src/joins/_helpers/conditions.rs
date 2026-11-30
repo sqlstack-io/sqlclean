@@ -1,7 +1,7 @@
 //! Which joins need a condition and have none.
 
-use sqlquack_syntax::Expression;
-use sqlquack_syntax::expressions::queries::models::{Join, JoinKind};
+use sqlbabel_syntax::Expression;
+use sqlbabel_syntax::expressions::queries::models::{Join, JoinKind};
 
 use crate::models::{Replacement, RuleEdit, RuleFinding};
 use crate::trees::main::unwrapped::unwrapped;

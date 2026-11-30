@@ -11,9 +11,9 @@ use crate::lint::models::{LintDiagnostic, LintEdit, LintRuleMetadata, Report};
 use crate::quality::constants as quality;
 use crate::quality::main::setting_help::setting_help;
 use crate::quality::models::Setting;
+use sqlbabel_syntax::expressions::names::models::Identifier;
+use sqlbabel_syntax::tokens::models::Span;
 use sqlclean_rules::models::OutputKind;
-use sqlquack_syntax::expressions::names::models::Identifier;
-use sqlquack_syntax::tokens::models::Span;
 
 const PRIORITY_FIX_REFUSAL: &str =
     "Choosing a priority column and tie-breaker requires author intent";

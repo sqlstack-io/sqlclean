@@ -1,4 +1,4 @@
-use sqlquack_syntax::tokens::models::Dialect;
+use sqlbabel_syntax::tokens::models::Dialect;
 
 use crate::sql_tokens::main::canonical_tokens::canonical_tokens;
 use crate::sql_tokens::tests::helpers::significant_texts;
@@ -81,7 +81,7 @@ fn given_sql_pairs_when_canonicalizing_then_only_layout_comments_and_word_case_a
             expected_equal: false,
         },
         CanonicalTokensTestCase {
-            description: "a called name folds like SQLQuack's fingerprint, built-in or not",
+            description: "a called name folds like SQLBabel's fingerprint, built-in or not",
             dialect: "duckdb",
             tokenizer: Dialect::DuckDB,
             left: "select my_udf(a) from t",

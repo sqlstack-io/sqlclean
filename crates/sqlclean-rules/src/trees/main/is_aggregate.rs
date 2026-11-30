@@ -1,7 +1,7 @@
 //! `is_aggregate`: whether a node is an aggregate call, as polyglot classified them.
 
 use crate::models::DialectFacts;
-use sqlquack_syntax::Expression;
+use sqlbabel_syntax::Expression;
 
 use crate::trees::constants::{JSON_AGGREGATE_KINDS, WINDOW_ONLY_CALLS};
 use crate::trees::main::call_name::call_name;
