@@ -71,7 +71,7 @@ fn standalone_gaps(text: &str) -> Vec<&'static str> {
 
 /// The byte offset, at or after `cursor`, where `text` stands in `sql` around the held gap starting at `gap_start`.
 fn located(sql: &str, text: &str, (gap_start, cursor): (usize, usize)) -> Option<usize> {
-    sql.match_indices(text)
-        .map(|(start, _)| start)
-        .find(|start| *start >= cursor && *start <= gap_start && gap_start < start + text.len())
+    (cursor..=gap_start.min(sql.len()))
+        .filter(|start| sql.is_char_boundary(*start))
+        .find(|start| sql[*start..].starts_with(text) && gap_start < start + text.len())
 }
