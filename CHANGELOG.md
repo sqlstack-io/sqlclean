@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.12.3](https://github.com/sqlstack-io/sqlclean/compare/v0.12.2...v0.12.3) (2026-11-30)
+
+
+### Bug Fixes
+
+* read SQL with SQLBabel 0.39.0 and keep held Databricks forms as written ([#109](https://github.com/sqlstack-io/sqlclean/issues/109)) ([c73cf23](https://github.com/sqlstack-io/sqlclean/commit/c73cf2333f48cf2e075d070de86aae8222950d0d))
+
+
+### Documentation
+
+* use the new headline on the docs intro and social card ([#107](https://github.com/sqlstack-io/sqlclean/issues/107)) ([e5513ea](https://github.com/sqlstack-io/sqlclean/commit/e5513ea7b618d7c531ad0d85e3bb69c1e19121f6))
+
 ## [0.12.2](https://github.com/sqlstack-io/sqlclean/compare/v0.12.1...v0.12.2) (2026-11-28)
 
 
