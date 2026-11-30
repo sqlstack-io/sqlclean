@@ -122,6 +122,10 @@ and count characters, not bytes.
 `fix` is `"safe"`, `"unsafe"` or `null` when the finding has no fix. `summary.fixable` counts
 findings with a fix of either kind.
 
+`held` lists the [Databricks statements left as written](/docs/configuration/#databricks-statements-left-as-written),
+each with its `path`, `line` and `form`, and `summary.held` counts them. They never change the exit
+code.
+
 ## SARIF output
 
 `--output-format sarif` prints a SARIF 2.1.0 log for code-scanning tools. Every finding is a result
@@ -146,8 +150,9 @@ text:
 }
 ```
 
-The SARIF log lists findings only. Stale exceptions still make the command exit `1`; read them
-from the text or JSON output. See [CI](/docs/integrations/#ci) for an upload example.
+The SARIF log lists findings as results. Each Databricks statement left as written is a tool
+execution notification with `level` `note` and its start line. Stale exceptions still make the
+command exit `1`; read them from the text or JSON output. See [CI](/docs/integrations/#ci) for an upload example.
 
 ## Exit codes
 

@@ -53,3 +53,6 @@ pub(crate) const CROSS_JOIN_REASON_PLACEHOLDER: &str = "<why this deviation is i
 /// Why SQL in a dialect the crate was built without, through its feature, is not linted.
 pub const UNBUILT_DIALECT_FAILURE: &str =
     "SQLBabel's lint was built without this dialect's feature";
+
+/// Why a finding in a statement SQLBabel holds from layout carries no fix.
+pub(crate) const HELD_FORM_FIX_REASON: &str = "SQLBabel has not reviewed the layout of this Databricks form yet, so SQLClean does not rewrite it";

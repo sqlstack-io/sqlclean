@@ -312,3 +312,21 @@ fn fnv_hash(text: &str) -> u64 {
         (hash ^ u64::from(byte)).wrapping_mul(FNV_PRIME)
     })
 }
+
+/// A held statement's form and character span.
+pub(crate) fn held_statement(statement: &Value) -> (&str, u64, u64) {
+    (
+        statement["form"].as_str().unwrap_or_default(),
+        statement["start"].as_u64().unwrap_or_default(),
+        statement["end"].as_u64().unwrap_or_default(),
+    )
+}
+
+/// A finding's code, start, and whether it carries a fix.
+pub(crate) fn fix_presence(found: &Value) -> (&str, u64, bool) {
+    (
+        found["code"].as_str().unwrap_or_default(),
+        found["start"].as_u64().unwrap_or_default(),
+        found.get("fix").is_some(),
+    )
+}

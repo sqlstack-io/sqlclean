@@ -1,17 +1,18 @@
 use std::borrow::Cow;
 use std::collections::HashSet;
 
-use sqlclean_rules::models::RuleInput;
 use sqlbabel_syntax::{CallMode, Expression};
+use sqlclean_rules::models::RuleInput;
 
 use crate::dialects::main::lint_dialect::lint_dialect;
 use crate::lint::_helpers::parsing::parse;
 use crate::lint::_helpers::report::reported;
 use crate::lint::_helpers::rule_input::{request_facts, rule_input};
 use crate::lint::_helpers::trigger_programs::with_trigger_programs;
-use crate::lint::constants::LINT_API_VERSION;
+use crate::lint::constants::{HELD_FORM_FIX_REASON, LINT_API_VERSION};
 use crate::lint::models::{
-    LintRequest, LintResponse, LintRuleMetadata, ParsedSql, Report, RequestFacts,
+    HeldStatement, LintDiagnostic, LintRequest, LintResponse, LintRuleMetadata, ParsedSql, Report,
+    RequestFacts,
 };
 
 pub(super) const NULL_COMPARISON: LintRuleMetadata = LintRuleMetadata {
@@ -326,6 +327,7 @@ pub(crate) fn lint(request: LintRequest) -> Result<LintResponse, String> {
                 "SQL lint is unavailable for the {} dialect: SQLBabel does not parse it yet",
                 request.dialect
             )),
+            held: Vec::new(),
         });
     };
     let empty_relation: Option<&str> = request
@@ -354,11 +356,35 @@ pub(crate) fn lint(request: LintRequest) -> Result<LintResponse, String> {
         input: &input,
     });
     diagnostics.sort_by_key(|diagnostic| (diagnostic.start, diagnostic.end, diagnostic.code));
+    for diagnostic in &mut diagnostics {
+        if diagnostic.fix.is_some() && in_held_statement(diagnostic, &parsed.held) {
+            diagnostic.fix = None;
+            diagnostic.fix_unavailable_reason = Some(HELD_FORM_FIX_REASON);
+        }
+    }
     Ok(LintResponse {
         version: LINT_API_VERSION,
         diagnostics,
         unavailable: None,
+        held: parsed.held,
     })
+}
+
+/// Whether the finding or its fix touches a statement SQLBabel holds from layout.
+fn in_held_statement(diagnostic: &LintDiagnostic, held: &[HeldStatement]) -> bool {
+    let fix: Option<(usize, usize)> = diagnostic.fix.as_ref().map(|edit| (edit.start, edit.end));
+    let spans: Vec<(usize, usize)> = [Some((diagnostic.start, diagnostic.end)), fix]
+        .into_iter()
+        .flatten()
+        .collect();
+    held.iter().any(|statement| touches(statement, &spans))
+}
+
+/// Whether any of the character spans `spans` overlaps `statement`; an empty span counts as its one character.
+fn touches(statement: &HeldStatement, spans: &[(usize, usize)]) -> bool {
+    spans
+        .iter()
+        .any(|(start, end)| *start < statement.end && statement.start < (*end).max(start + 1))
 }
 
 fn enabled_rules(

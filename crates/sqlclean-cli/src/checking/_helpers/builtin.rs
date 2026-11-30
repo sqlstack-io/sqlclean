@@ -8,7 +8,7 @@ use sqlclean::sql_lint::main::lint::lint;
 use sqlclean::sql_lint::types::{LintDiagnostic, LintRequest};
 
 use crate::checking::constants::{
-    PARSE_ERROR_CODE, PARSE_ERROR_MESSAGE, PARSE_ERROR_REMEDIATION, UNAVAILABLE_CODE,
+    HELD_CODE, PARSE_ERROR_CODE, PARSE_ERROR_MESSAGE, PARSE_ERROR_REMEDIATION, UNAVAILABLE_CODE,
     UNSAFE_FIX_BUILTIN_RULES,
 };
 use crate::checking::models::{Finding, FixSafety};
@@ -17,7 +17,7 @@ use crate::config::models::Thresholds;
 use crate::discovery::models::SourceFile;
 use crate::positions::models::Edit;
 
-/// The built-in findings of `file`, or its one parse-error finding or unavailable-dialect marker.
+/// The built-in findings of `file` with a marker for each held statement, or its one parse-error finding or unavailable-dialect marker.
 pub(crate) fn builtin_findings(
     file: &SourceFile,
     codes: &BTreeSet<String>,
@@ -49,6 +49,16 @@ pub(crate) fn builtin_findings(
             .diagnostics
             .into_iter()
             .map(|diagnostic| finding(file, diagnostic))
+            .chain(response.held.into_iter().map(|held| Finding {
+                code: HELD_CODE.to_owned(),
+                path: file.path.clone(),
+                start: held.start,
+                end: held.end,
+                message: held.form.to_owned(),
+                remediation: String::new(),
+                edits: Vec::new(),
+                fix: None,
+            }))
             .collect(),
         Err(error) => vec![parse_error(file, &error)],
     }

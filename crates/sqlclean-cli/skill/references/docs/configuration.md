@@ -151,6 +151,34 @@ warning: SQL lint is unavailable for the mysql dialect: SQLBabel does not parse 
   --> reports/q.sql
 ```
 
+### Databricks statements left as written
+
+SQLClean checks every Databricks statement, but it leaves some forms as written until SQLBabel has
+reviewed their layout. Their findings are reported with no fix, `fix` and `format` keep the
+statement byte for byte, and each one gets a note. The note never fails a command or counts as a
+problem; the statement's own findings still do.
+
+| Form | Statements |
+|------|------------|
+| `alter_column` | `ALTER TABLE … ALTER COLUMN`, such as `SET DEFAULT` |
+| `alter_connection` | `ALTER CONNECTION` |
+| `create_function` | `CREATE FUNCTION … AS '<class>'` |
+| `create_sql_function` | `CREATE FUNCTION … RETURNS …` with a body |
+| `insert_overwrite_directory_hive` | `INSERT OVERWRITE [LOCAL] DIRECTORY` without `USING` |
+| `query_tags` | `SET QUERY_TAGS[…]` |
+
+```sql
+ALTER TABLE orders ALTER COLUMN status SET DEFAULT 'open';
+```
+
+```text
+note: SQLBabel has not reviewed the layout of this Databricks form yet, so SQLClean leaves it as written: `alter_column`; its findings carry no fix
+  --> models/orders.sql:1
+```
+
+In JSON output the notes are under `held`, each with its `path`, `line` and `form`, and
+`summary.held` counts them. `format` prints the same note to stderr.
+
 Dialect names SQLClean accepts, case-insensitive:
 
 | Dialect | Also accepted |

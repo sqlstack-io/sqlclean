@@ -45,7 +45,7 @@ pub(crate) fn fix_sources(
                 config.max_function_call_depth,
             ),
         ) {
-            Ok(Formatted::Sql(formatted)) => file.text = formatted,
+            Ok(Formatted::Sql(formatted, _)) => file.text = formatted,
             Ok(Formatted::Unavailable(_)) => {}
             Err(reason) => format_refusals.push((file.path.clone(), reason)),
         }

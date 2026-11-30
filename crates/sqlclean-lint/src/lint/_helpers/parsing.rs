@@ -11,7 +11,7 @@ use sqlbabel_syntax::tokens::models::{Token, TokenType};
 use sqlbabel_syntax::{CallMode, ComplexityGuardOptions, Expression, ExpressionWalk, ParseOptions};
 
 use crate::dialects::main::profile::profile;
-use crate::dialects::models::LintProfile;
+use crate::dialects::models::{LintProfile, Statements};
 use crate::lint::models::{LintDialect, ParsedSql};
 
 /// Tokenize and parse `sql`, reading a harness's `FROM <empty_relation>()` as a bare relation.
@@ -61,8 +61,8 @@ pub(crate) fn parse(
             ..Default::default()
         }),
     };
-    let statements: Vec<Expression> =
-        (profile.statements)(parse_text, &options, mode).map_err(|message| {
+    let Statements { statements, held } = (profile.statements)(parse_text, &options, mode)
+        .map_err(|message| {
             call_depth_hint(
                 message,
                 max_call_depth,
@@ -82,6 +82,7 @@ pub(crate) fn parse(
         dialect,
         tokens,
         statements,
+        held,
     })
 }
 

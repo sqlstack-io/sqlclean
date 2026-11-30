@@ -1,6 +1,25 @@
 //! What a dialect's lint profile says.
 
+use sqlbabel_syntax::Expression;
+
 use crate::dialects::types::{ReadStatements, ReadTokens};
+use crate::lint::models::HeldStatement;
+
+/// The statements a dialect reads from some SQL, and which of them SQLBabel holds from layout.
+#[derive(Debug, Default)]
+pub(crate) struct Statements {
+    pub(crate) statements: Vec<Expression>,
+    pub(crate) held: Vec<HeldStatement>,
+}
+
+impl From<Vec<Expression>> for Statements {
+    fn from(statements: Vec<Expression>) -> Self {
+        Self {
+            statements,
+            held: Vec::new(),
+        }
+    }
+}
 
 /// How one dialect's SQL is read, and the lint facts only it has.
 #[derive(Clone, Copy, Debug)]

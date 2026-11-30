@@ -3,8 +3,8 @@
 use std::borrow::Cow;
 use std::collections::HashMap;
 
-use sqlclean_rules::models::JoinedName;
 use sqlbabel_syntax::expressions::names::models::Identifier;
+use sqlclean_rules::models::JoinedName;
 
 use crate::constants::SETTING_SNIPPET_INDENT;
 use crate::lint::_helpers::engine::CROSS_JOIN;

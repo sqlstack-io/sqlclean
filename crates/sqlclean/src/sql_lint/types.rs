@@ -10,6 +10,8 @@ pub type LintRequest = lint::LintRequest;
 pub type FixtureHarness = lint::FixtureHarness;
 /// The SQL one macro call generated, located in the query.
 pub type SqlMacroOutput = lint::SqlMacroOutput;
+/// A statement lint read as its tree though SQLBabel holds its form from layout; its findings carry no fix.
+pub type HeldStatement = lint::HeldStatement;
 /// Findings in source order, or why lint is unavailable for the dialect.
 pub type LintResponse = lint::LintResponse;
 /// One finding, located by character offsets.

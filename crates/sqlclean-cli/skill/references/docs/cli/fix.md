@@ -88,7 +88,9 @@ findings:
   formatter cannot format is reported as `<path>: could not format: <reason>` and keeps its fixes.
 
 A file that does not parse gets no fixes and is reported as
-[`SQLCLEAN999`](../rules/overview.md#parse-errors-sqlclean999).
+[`SQLCLEAN999`](../rules/overview.md#parse-errors-sqlclean999). Findings in
+[Databricks statements left as written](../configuration.md#databricks-statements-left-as-written)
+get no fixes either.
 
 ## Exit codes
 

@@ -4,6 +4,7 @@ use std::io::Write;
 
 use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
 
+use crate::checking::constants::HELD_NOTICE;
 use crate::command::_helpers::diffs::{print_diff, write_file};
 use crate::command::constants::{EXIT_FINDINGS, EXIT_SUCCESS};
 use crate::command::models::FormatArgs;
@@ -11,6 +12,7 @@ use crate::config::models::Config;
 use crate::discovery::main::discover_files::discover_files;
 use crate::formatting::main::format_source::format_source;
 use crate::formatting::models::Formatted;
+use crate::positions::models::LineIndex;
 
 pub(crate) fn run(config: &Config, arguments: &FormatArgs) -> Result<u8, String> {
     let files = discover_files(config, &arguments.paths)?;
@@ -32,7 +34,19 @@ pub(crate) fn run(config: &Config, arguments: &FormatArgs) -> Result<u8, String>
         .collect();
     for (file, result) in files.iter().zip(results) {
         let formatted: String = match result {
-            Ok(Formatted::Sql(formatted)) => formatted,
+            Ok(Formatted::Sql(formatted, held)) => {
+                let lines: LineIndex = LineIndex::new(&file.text);
+                for statement in held {
+                    let _ = writeln!(
+                        stderr,
+                        "note: {}:{}: {HELD_NOTICE} `{}`",
+                        file.path,
+                        lines.line_column(statement.start).0,
+                        statement.form
+                    );
+                }
+                formatted
+            }
             Ok(Formatted::Unavailable(reason)) => {
                 unavailable += 1;
                 let _ = writeln!(stderr, "warning: {}: {reason}", file.path);

@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 use std::fmt::Write;
 
+use crate::checking::constants::HELD_NOTICE;
 use crate::checking::models::{CheckOutcome, FixSafety};
 use crate::config::constants::CONFIG_FILE_NAME;
 use crate::reporting::models::LocatedFinding;
@@ -30,6 +31,13 @@ pub(crate) fn render(
     }
     for file in &outcome.unavailable {
         let _ = writeln!(report, "warning: {}\n  --> {}\n", file.reason, file.path);
+    }
+    for held in &outcome.held {
+        let _ = writeln!(
+            report,
+            "note: {HELD_NOTICE} `{}`; its findings carry no fix\n  --> {}:{}\n",
+            held.form, held.path, held.line
+        );
     }
     let safe: usize = fix_count(located, FixSafety::Safe);
     let unsafe_only: usize = fix_count(located, FixSafety::Unsafe);
