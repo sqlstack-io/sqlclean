@@ -11,8 +11,17 @@ on:
   pull_request:
     paths:
       - .github/workflows/publish.yml
+      - .github/scripts/assert_cli_wheel_tags.sh
       - Cargo.toml
+      - Cargo.lock
+      - crates/sqlclean-cli/Cargo.toml
       - packages/sqlclean-cli/pyproject.toml
+
+# A new push to a pull request cancels its older wheel builds; a release run is a group of its own,
+# so releases never cancel each other.
+concurrency:
+  group: publish-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
