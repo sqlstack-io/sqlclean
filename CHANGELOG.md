@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.5](https://github.com/sqlstack-io/sqlclean/compare/v0.12.4...v0.12.5) (2026-12-01)
+
+
+### Build System
+
+* build the published CLI wheel with one codegen unit per crate and deflate level 9 ([#113](https://github.com/sqlstack-io/sqlclean/issues/113)) ([7d4d921](https://github.com/sqlstack-io/sqlclean/commit/7d4d9211db1c406899ef352f19bb39ca7774c104))
+
 ## [0.12.4](https://github.com/sqlstack-io/sqlclean/compare/v0.12.3...v0.12.4) (2026-11-30)
 
 
