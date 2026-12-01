@@ -7,11 +7,17 @@ on:
         description: "Release tag to publish, for example v0.1.0"
         required: true
         type: string
+      maturin_fallback:
+        description: "Test the maturin fallback: make maturin-action's download fail, build every wheel and sdist with maturin from PyPI, and publish nothing"
+        required: false
+        type: boolean
+        default: false
   # A pull request changing how the wheels are built builds them all, and publishes nothing.
   pull_request:
     paths:
       - .github/workflows/publish.yml
       - .github/scripts/assert_cli_wheel_tags.sh
+      - .github/scripts/maturin_from_pypi.sh
       - Cargo.toml
       - Cargo.lock
       - crates/sqlclean-cli/Cargo.toml
@@ -25,6 +31,12 @@ concurrency:
 
 permissions:
   contents: read
+
+# The maturin every build uses. maturin-action downloads it from GitHub releases, which sometimes
+# fails (in the manylinux container, curl gets a short error body and tar rejects it); each build
+# then builds again with this version from PyPI (.github/scripts/maturin_from_pypi.sh).
+env:
+  MATURIN_VERSION: "1.16.0"
 
 jobs:
   release-tag:
@@ -128,6 +140,8 @@ jobs:
       # sqlclean-cli ships one standalone Rust executable and links no libpython,
       # so maturin tags it py3-none-<platform>. The tag is asserted before release.
       - name: Build native CLI wheel
+        id: cli-wheel
+        continue-on-error: true
         uses: PyO3/maturin-action@v1
         with:
           command: build
@@ -135,7 +149,24 @@ jobs:
           args: --profile dist --compression-level 9 --out ../../dist
           target: ${{ matrix.platform.target }}
           manylinux: auto
+          maturin-version: ${{ inputs.maturin_fallback && '0.0.0-forced-download-failure' || env.MATURIN_VERSION }}
           working-directory: packages/sqlclean-cli
+      # The release tag's checkout may predate the fallback script, so it comes from this workflow's commit.
+      - name: Check out the maturin fallback
+        if: steps.cli-wheel.outcome == 'failure'
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: .maturin-fallback
+          sparse-checkout: .github/scripts/maturin_from_pypi.sh
+          sparse-checkout-cone-mode: false
+      - name: Build native CLI wheel with maturin from PyPI
+        if: steps.cli-wheel.outcome == 'failure'
+        shell: bash
+        working-directory: packages/sqlclean-cli
+        env:
+          TARGET: ${{ matrix.platform.target }}
+        run: bash "$GITHUB_WORKSPACE/.maturin-fallback/.github/scripts/maturin_from_pypi.sh" build --profile dist --compression-level 9 --out ../../dist
       - name: Assert native CLI wheel is interpreter-agnostic
         shell: bash
         run: bash .github/scripts/assert_cli_wheel_tags.sh dist
@@ -173,11 +204,27 @@ jobs:
       - name: Build Python package sdist and wheel
         run: uv build --sdist --wheel --out-dir dist
       - name: Build native CLI sdist
+        id: cli-sdist
+        continue-on-error: true
         uses: PyO3/maturin-action@v1
         with:
           command: sdist
           args: --out ../../dist
+          maturin-version: ${{ inputs.maturin_fallback && '0.0.0-forced-download-failure' || env.MATURIN_VERSION }}
           working-directory: packages/sqlclean-cli
+      - name: Check out the maturin fallback
+        if: steps.cli-sdist.outcome == 'failure'
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: .maturin-fallback
+          sparse-checkout: .github/scripts/maturin_from_pypi.sh
+          sparse-checkout-cone-mode: false
+      - name: Build native CLI sdist with maturin from PyPI
+        if: steps.cli-sdist.outcome == 'failure'
+        shell: bash
+        working-directory: packages/sqlclean-cli
+        run: bash "$GITHUB_WORKSPACE/.maturin-fallback/.github/scripts/maturin_from_pypi.sh" sdist --out ../../dist
       # A transient artifact-service error would otherwise skip the release, so the upload
       # retries once, replacing any artifact the failed attempt left behind.
       - id: upload-sdist
@@ -196,7 +243,7 @@ jobs:
 
   pypi:
     name: Publish to PyPI
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && !inputs.maturin_fallback
     needs:
       - release-tag
       - wheels
