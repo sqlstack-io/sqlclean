@@ -7,6 +7,12 @@ on:
         description: "Release tag to publish, for example v0.1.0"
         required: true
         type: string
+  # A pull request changing how the wheels are built builds them all, and publishes nothing.
+  pull_request:
+    paths:
+      - .github/workflows/publish.yml
+      - Cargo.toml
+      - packages/sqlclean-cli/pyproject.toml
 
 permissions:
   contents: read
@@ -22,6 +28,10 @@ jobs:
       - name: Resolve release tag
         id: release-tag
         run: |
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            echo "A pull request: building its head, publishing nothing."
+            exit 0
+          fi
           tag="${{ inputs.tag }}"
 
           if [[ ! "$tag" =~ ^v0\.[0-9]+\.[0-9]+$ ]]; then
@@ -41,6 +51,7 @@ jobs:
         with:
           ref: ${{ needs.release-tag.outputs.tag }}
       - name: Match package versions to release tag
+        if: github.event_name == 'workflow_dispatch'
         env:
           RELEASE_VERSION: ${{ needs.release-tag.outputs.version }}
         run: |
@@ -111,7 +122,8 @@ jobs:
         uses: PyO3/maturin-action@v1
         with:
           command: build
-          args: --release --out ../../dist
+          # The dist profile (Cargo.toml) and deflate level 9 make the wheel smaller.
+          args: --profile dist --compression-level 9 --out ../../dist
           target: ${{ matrix.platform.target }}
           manylinux: auto
           working-directory: packages/sqlclean-cli
@@ -175,6 +187,7 @@ jobs:
 
   pypi:
     name: Publish to PyPI
+    if: github.event_name == 'workflow_dispatch'
     needs:
       - release-tag
       - wheels

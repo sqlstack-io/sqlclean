@@ -59,3 +59,9 @@ debug = false
 
 [profile.release]
 strip = "symbols"
+
+# The published wheels (publish.yml): one codegen unit per crate makes the binary smaller. Other
+# release builds keep Cargo's default 16.
+[profile.dist]
+inherits = "release"
+codegen-units = 1
