@@ -7,6 +7,14 @@
 }
 
 @font-face {
+	font-family: 'Space Grotesk';
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url('/fonts/space-grotesk-bold.woff2') format('woff2');
+}
+
+@font-face {
 	font-family: 'IBM Plex Mono';
 	font-style: normal;
 	font-weight: 400;
@@ -285,13 +293,6 @@ pre {
 	text-wrap: balance;
 }
 
-.tagline {
-	margin: 24px 0 0;
-	font-size: clamp(20px, 2.4vw, 26px);
-	font-weight: 550;
-	letter-spacing: -0.015em;
-}
-
 .lede {
 	max-width: 62ch;
 	margin: 20px 0 0;
@@ -301,6 +302,8 @@ pre {
 
 .hero .lede {
 	max-width: 68ch;
+	margin-top: 24px;
+	font-size: 20px;
 }
 
 .actions {
@@ -801,10 +804,10 @@ footer a {
 	margin-top: 0;
 }
 
-/* Hero visual: sqlclean fix turns a messy query into a clean one. */
+/* Hero visual: the mark's discs pick the output in the window under it. */
 .hero {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 580px);
 	gap: 48px;
 	align-items: center;
 }
@@ -945,87 +948,6 @@ footer a {
 	animation-name: hv-l2;
 }
 
-/* Benchmark race: real elapsed time; the script drives it, the markup shows final results. */
-.race {
-	display: grid;
-	align-content: center;
-	gap: 14px;
-	box-sizing: border-box;
-	width: 520px;
-	max-width: 100%;
-	font-size: 13px;
-	white-space: normal;
-}
-
-
-.race-row {
-	display: grid;
-	grid-template-columns: 9.5em minmax(0, 1fr) 6.5em;
-	align-items: center;
-	gap: 12px;
-}
-
-.race-row .cmd {
-	white-space: nowrap;
-}
-
-.race-bar {
-	height: 10px;
-	border-radius: var(--radius);
-	background: var(--inner-line);
-	overflow: hidden;
-}
-
-.race-fill {
-	display: block;
-	height: 100%;
-	background: var(--faint);
-	transform-origin: left;
-}
-
-.race .is-sqlclean .race-fill {
-	background: var(--primary);
-}
-
-.race-time {
-	text-align: right;
-	font-variant-numeric: tabular-nums;
-}
-
-.race .is-sqlclean .race-time {
-	color: var(--primary);
-	font-weight: 500;
-}
-
-.race .race-row .race-time.dim {
-	color: var(--faint);
-}
-
-.race-foot {
-	font-variant-numeric: tabular-nums;
-}
-
-.race-foot a {
-	color: inherit;
-}
-
-.race:not(.is-live) .race-clock {
-	display: none;
-}
-
-@media (max-width: 620px) {
-	.race {
-		width: 100%;
-		min-height: 0;
-		font-size: 11px;
-	}
-
-	.race-row {
-		grid-template-columns: 10em minmax(0, 1fr) 5em;
-		gap: 8px;
-	}
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.hero-visual .hv-a,
 	.hero-visual .hv-b,
@@ -1038,7 +960,8 @@ footer a {
 	}
 }
 
-@media (max-width: 1060px) {
+/* Below 1200px the headline needs the full width, so the mark and output move under it. */
+@media (max-width: 1199px) {
 	.hero {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -1059,5 +982,165 @@ footer a {
 
 	.hero-visual .hv-break::after {
 		content: '\\\A     ';
+	}
+}
+
+/* The script sets --panes-max to the tallest pane, so the hero keeps its height when the output
+   switches; the window itself fits the pane it shows. */
+.hv-discs {
+	--mark-height: 270px;
+	display: grid;
+	align-content: start;
+	width: min(580px, 100%);
+	min-height: calc(var(--mark-height) + var(--panes-max, 0px) + 36px);
+}
+
+.clean-mark {
+	position: relative;
+	height: var(--mark-height);
+}
+
+.hv-discs:not(.is-ready) .clean-mark {
+	display: none;
+}
+
+.clean-mark canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* Labels to the left of the discs, clear of the leaf. */
+.disc-label {
+	position: absolute;
+	right: calc(100% - var(--disc-left, 50%) + 44px);
+	padding: 4px 0;
+	border: 0;
+	background: none;
+	color: var(--muted-foreground);
+	font: 700 18px 'Space Grotesk', var(--font-sans);
+	white-space: nowrap;
+	cursor: pointer;
+	transform: translateY(-50%);
+}
+
+.disc-label::after {
+	content: '';
+	position: absolute;
+	right: -28px;
+	top: 50%;
+	width: 20px;
+	border-top: 1px dotted currentColor;
+}
+
+.disc-label:hover {
+	color: var(--foreground);
+}
+
+.disc-label[aria-selected='true'] {
+	color: var(--primary);
+}
+
+.disc-label:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 4px;
+}
+
+.hv-window {
+	overflow: hidden;
+	border: 1px solid var(--panel-border);
+	border-radius: var(--radius);
+	background: var(--code-bg);
+	font-family: var(--font-mono);
+}
+
+.hv-bar {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	height: 34px;
+	padding: 0 14px;
+	border-bottom: 1px solid var(--inner-line);
+	color: var(--muted-foreground);
+	font-size: 11px;
+}
+
+.hv-bar i {
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: var(--inner-line);
+}
+
+.hv-bar span {
+	margin-left: 8px;
+}
+
+.hv-panes {
+	overflow: hidden;
+}
+
+.hv-discs.is-ready .hv-panes {
+	transition: height 0.3s ease;
+}
+
+.hv-panes > pre {
+	border: 0;
+	padding: 18px 20px 20px;
+	background: transparent;
+	white-space: normal;
+	font-size: 11px;
+	line-height: 1.7;
+	overflow: hidden;
+}
+
+/* One span per terminal line. Long lines wrap under their label (`= help: `) instead of scrolling
+   sideways; --hang is that label's offset in ch, set per line in the markup. */
+.terminal .ln {
+	display: block;
+	white-space: pre-wrap;
+	padding-left: var(--hang, 0);
+	text-indent: calc(-1 * var(--hang, 0));
+	min-height: 1lh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hv-discs.is-ready .hv-panes {
+		transition: none;
+	}
+}
+
+@media (max-width: 620px) {
+	.hv-discs {
+		--mark-height: 200px;
+	}
+
+	.disc-label {
+		right: calc(100% - var(--disc-left, 50%) + 38px);
+		padding: 0;
+		font-size: 15px;
+		line-height: 1.3;
+	}
+
+	.disc-label::after {
+		right: -24px;
+		width: 14px;
+	}
+
+	/* Lines keep their width so the carets stay under the characters they point at; the pane scrolls. */
+	.hv-panes > pre {
+		padding: 16px;
+		font-size: 10px;
+		line-height: 1.6;
+		overflow-x: auto;
+	}
+
+	.hv-panes .ln {
+		white-space: pre;
+		padding-left: 0;
+		text-indent: 0;
 	}
 }
