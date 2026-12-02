@@ -1013,10 +1013,10 @@ footer a {
 	-webkit-tap-highlight-color: transparent;
 }
 
-/* Labels to the left of the discs, clear of the leaf. */
+/* Labels to the left of the discs, clear of the leaf and of a knocked disc. */
 .disc-label {
 	position: absolute;
-	right: calc(100% - var(--disc-left, 50%) + 44px);
+	right: calc(100% - var(--disc-left, 50%) + 54px);
 	padding: 4px 0;
 	border: 0;
 	background: none;
@@ -1119,7 +1119,7 @@ footer a {
 	}
 
 	.disc-label {
-		right: calc(100% - var(--disc-left, 50%) + 38px);
+		right: calc(100% - var(--disc-left, 50%) + 42px);
 		padding: 0;
 		font-size: 15px;
 		line-height: 1.3;
@@ -1142,5 +1142,9 @@ footer a {
 @media (max-width: 359px) {
 	.hv-panes > pre {
 		font-size: 9px;
+	}
+
+	.disc-label {
+		font-size: 13px;
 	}
 }
