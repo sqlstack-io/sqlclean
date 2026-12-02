@@ -1130,17 +1130,17 @@ footer a {
 		width: 14px;
 	}
 
-	/* Lines keep their width so the carets stay under the characters they point at; the pane scrolls. */
+	/* The examples' source lines fit at this width, so their carets stay under the characters they
+	   point at; longer messages wrap under their label. */
 	.hv-panes > pre {
 		padding: 16px;
 		font-size: 10px;
 		line-height: 1.6;
-		overflow-x: auto;
 	}
+}
 
-	.hv-panes .ln {
-		white-space: pre;
-		padding-left: 0;
-		text-indent: 0;
+@media (max-width: 359px) {
+	.hv-panes > pre {
+		font-size: 9px;
 	}
 }
