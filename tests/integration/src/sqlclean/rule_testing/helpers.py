@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import re
+from collections.abc import Callable
 from html import unescape
 from importlib.machinery import ModuleSpec
 from pathlib import Path
@@ -126,10 +127,42 @@ def document(request: pytest.FixtureRequest) -> Path:
     return path
 
 
+# The homepage draws one span per terminal line. Its full example is the panel with both the
+# file comment and the import, up to the command that runs it; the hero shows an excerpt.
+HOMEPAGE_EXAMPLE: re.Pattern[str] = re.compile(
+    r"<pre\b(?:(?!</pre>).)*?# sql_rules/team\.py(?:(?!</pre>).)*?"
+    r'<span class="kw">import</span>(?:(?!</pre>).)*?</pre>',
+    re.S,
+)
+
+
+def markdown_example(text: str) -> str:
+    """Return a Markdown document as written; its example is a fenced block."""
+
+    return text
+
+
+def homepage_example(text: str) -> str:
+    """Return the homepage's full example panel with one line per terminal line."""
+
+    match: re.Match[str] | None = HOMEPAGE_EXAMPLE.search(text)
+    assert match is not None
+    panel: str = match.group(0).split('<span class="cmd">')[0]
+    return re.sub(r"</span>(?=<span class=\"ln\")", "</span>\n", panel)
+
+
+EXAMPLES: dict[str, Callable[[str], str]] = {
+    ".md": markdown_example,
+    ".mdx": markdown_example,
+    ".html": homepage_example,
+}
+
+
 def readme_rule(directory: Path, document: Path = README) -> RuleCheck:
     """Import prefer_coalesce from an introductory example, removing HTML markup if needed."""
 
-    text: str = unescape(re.sub(r"</?span\b[^>]*>", "", document.read_text(encoding="utf-8")))
+    text: str = EXAMPLES[document.suffix](document.read_text(encoding="utf-8"))
+    text = unescape(re.sub(r"</?(?:span|pre)\b[^>]*>", "", text))
     start: int = text.index(BLOCK_START) + len(BLOCK_START)
     path: Path = directory / "readme_team.py"
     path.write_text(text[start:].split("```")[0].split("# sqlclean.toml:")[0], encoding="utf-8")
