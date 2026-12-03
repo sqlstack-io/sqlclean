@@ -129,7 +129,17 @@ def document(request: pytest.FixtureRequest) -> Path:
 def readme_rule(directory: Path, document: Path = README) -> RuleCheck:
     """Import prefer_coalesce from an introductory example, removing HTML markup if needed."""
 
-    text: str = unescape(re.sub(r"</?span\b[^>]*>", "", document.read_text(encoding="utf-8")))
+    text: str = document.read_text(encoding="utf-8")
+    if document.suffix == ".html":
+        # The homepage draws one span per terminal line. The full example is the panel that
+        # imports from sqlclean, up to the command that runs it; the hero shows an excerpt.
+        panel: str = next(
+            block
+            for block in re.findall(r"<pre\b.*?</pre>", text, re.S)
+            if BLOCK_START.strip() in block and '<span class="kw">import</span>' in block
+        )
+        text = re.sub(r"</span>(?=<span class=\"ln\")", "</span>\n", panel.split('<span class="cmd">')[0])
+    text = unescape(re.sub(r"</?(?:span|pre)\b[^>]*>", "", text))
     start: int = text.index(BLOCK_START) + len(BLOCK_START)
     path: Path = directory / "readme_team.py"
     path.write_text(text[start:].split("```")[0].split("# sqlclean.toml:")[0], encoding="utf-8")
