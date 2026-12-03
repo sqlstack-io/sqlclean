@@ -1,6 +1,6 @@
 <!-- generated-by: sqlclean skills -->
 
-# Overview
+# Custom Rules
 
 > Write your own Rules as Python functions over the facts of each SQL statement.
 

@@ -1,6 +1,6 @@
 <!-- generated-by: sqlclean skills -->
 
-# Overview
+# Rules
 
 > Select Rules, record reviewed exceptions, and apply safe and unsafe fixes.
 

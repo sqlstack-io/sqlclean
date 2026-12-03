@@ -12,13 +12,13 @@ Bundled copies of every page on the SQLClean documentation site, matching the in
 ## Concepts
 
 - [Configuration](configuration.md) (`configuration`) - Every sqlclean.toml key, its default, per-path dialects and how the file is found.
-- [Overview](rules/overview.md) (`rules/overview`) - Select Rules, record reviewed exceptions, and apply safe and unsafe fixes.
+- [Rules](rules/overview.md) (`rules/overview`) - Select Rules, record reviewed exceptions, and apply safe and unsafe fixes.
 - [Rule reference](rules/reference.md) (`rules/reference`) - Every built-in Rule, whether it runs by default, and whether it has a fix.
 - [Formatting](formatting.md) (`formatting`) - One canonical layout for every SQL file, the line width and indent, and files that can't be formatted.
 
 ## Custom Rules
 
-- [Overview](custom-rules/overview.md) (`custom-rules/overview`) - Write your own Rules as Python functions over the facts of each SQL statement.
+- [Custom Rules](custom-rules/overview.md) (`custom-rules/overview`) - Write your own Rules as Python functions over the facts of each SQL statement.
 - [Statement facts](custom-rules/statement-facts.md) (`custom-rules/statement-facts`) - Every node type and field a custom Rule can read from a statement, a file and the repository.
 - [Fixes and options](custom-rules/fixes-and-options.md) (`custom-rules/fixes-and-options`) - Give custom Rules safe or unsafe fixes, and typed options configured in sqlclean.toml.
 - [Testing](custom-rules/testing.md) (`custom-rules/testing`) - Test custom Rules with the sqlclean.testing harness, and keep them deterministic.
