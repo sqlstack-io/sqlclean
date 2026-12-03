@@ -52,3 +52,13 @@ These rules apply to every page under `website/src/content/docs/`. Pages that fo
   paragraph to the end of a section or page.
 - Don't repeat a rule that another page owns. Link to it instead, for example to
   `rules/overview#exceptions` for how exceptions match findings.
+
+## Automated checks
+
+Run `python3 website/scripts/check_docs_style.py` before opening a pull request (also enforced by
+`.github/workflows/website.yml`):
+
+- Page line budget: 450 lines by default (split or condense before raising a budget).
+- Navigation `<Card>` descriptions: max 90 characters.
+- No release-note or version-history phrases (`earlier versions`, `earlier releases`, `formerly`,
+  `replaces the former`, `release note:`, `upgrade note:`).
