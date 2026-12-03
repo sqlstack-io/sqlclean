@@ -75,27 +75,34 @@
 <div class="hero-visual hv-discs" data-discs><div class="clean-mark" data-clean-mark role="tablist" aria-label="What SQLClean does" aria-orientation="vertical"><button type="button" class="disc-label" role="tab" id="tab-catch" aria-controls="pane-catch" aria-selected="true" tabindex="0" style="top: var(--disc0-y, 34%)">Catch mistakes</button><button type="button" class="disc-label" role="tab" id="tab-fix" aria-controls="pane-fix" aria-selected="false" tabindex="-1" style="top: var(--disc1-y, 50%)">Fix safely</button><button type="button" class="disc-label" role="tab" id="tab-rules" aria-controls="pane-rules" aria-selected="false" tabindex="-1" style="top: var(--disc2-y, 66%)">Your own Rules</button></div><div class="hv-window"><div class="hv-bar" aria-hidden="true"><i></i><i></i><i></i><span>sqlclean</span></div><div class="hv-panes"><pre class="terminal" role="tabpanel" id="pane-catch" aria-labelledby="tab-catch"><span class="ln" style="--hang:0ch"><span class="cmd">sqlclean check</span></span><span class="ln" style="--hang:7ch"><span class="bad">error[SQLCLEAN001]</span>: Comparison with NULL is never true</span><span class="ln" style="--hang:0ch">  --&gt; models/open_orders.sql:2:20</span><span class="ln" style="--hang:0ch">   |</span><span class="ln" style="--hang:0ch"> 2 | where cancelled_at = null</span><span class="ln" style="--hang:0ch">   |                    <span class="bad">^</span></span><span class="ln" style="--hang:10ch"><span class="dim">  = help:</span> Use IS NULL or IS NOT NULL when testing for NULL.</span><span class="ln" style="--hang:9ch"><span class="dim">  = fix:</span> available with `sqlclean fix --unsafe-fixes`</span><span class="ln" style="--hang:0ch"> </span><span class="ln" style="--hang:7ch"><span class="bad">error[SQLCLEAN019]</span>: NOT IN list contains NULL and can reject every row</span><span class="ln" style="--hang:0ch">  --&gt; models/returns.sql:2:14</span><span class="ln" style="--hang:0ch">   |</span><span class="ln" style="--hang:0ch"> 2 | where reason not in (&#x27;fraud&#x27;, null)</span><span class="ln" style="--hang:0ch">   |              <span class="bad">^^^</span></span><span class="ln" style="--hang:10ch"><span class="dim">  = help:</span> Remove NULL from the list or express the anti-join with a NULL-safe NOT EXISTS.</span><span class="ln" style="--hang:0ch"> </span><span class="ln" style="--hang:0ch">Found 2 problems (1 fixable with `sqlclean fix --unsafe-fixes`).</span></pre><pre class="terminal" role="tabpanel" id="pane-fix" aria-labelledby="tab-fix" hidden><span class="ln" style="--hang:0ch"><span class="cmd">sqlclean fix --unsafe-fixes --diff models/open_orders.sql</span></span><span class="ln" style="--hang:0ch"><span class="dim">--- a/models/open_orders.sql</span></span><span class="ln" style="--hang:0ch"><span class="dim">+++ b/models/open_orders.sql</span></span><span class="ln" style="--hang:0ch"><span class="dim">@@ -1,2 +1,5 @@</span></span><span class="ln" style="--hang:0ch"><span class="bad">-select order_id, customer_id from orders</span></span><span class="ln" style="--hang:0ch"><span class="bad">-where cancelled_at = null</span></span><span class="ln" style="--hang:0ch"><span class="ok">+SELECT</span></span><span class="ln" style="--hang:0ch"><span class="ok">+    order_id,</span></span><span class="ln" style="--hang:0ch"><span class="ok">+    customer_id</span></span><span class="ln" style="--hang:0ch"><span class="ok">+FROM orders</span></span><span class="ln" style="--hang:0ch"><span class="ok">+WHERE cancelled_at IS NULL</span></span><span class="ln" style="--hang:0ch">Would fix 1 problem(s) and change 1 file(s).</span><span class="ln" style="--hang:0ch"> </span><span class="ln" style="--hang:0ch"><span class="cmd">sqlclean fix --unsafe-fixes models/open_orders.sql</span></span><span class="ln" style="--hang:0ch"><span class="ok">Fixed 1 problem(s) and changed 1 file(s).</span></span><span class="ln" style="--hang:0ch"><span class="ok">All checks passed.</span></span></pre><pre class="terminal" role="tabpanel" id="pane-rules" aria-labelledby="tab-rules" hidden><span class="ln" style="--hang:0ch"><span class="cm"># sql_rules/team.py</span></span><span class="ln" style="--hang:0ch"><span class="fn">@rule</span>(</span><span class="ln" style="--hang:0ch">    <span class="arg">code</span>=<span class="str">"XSQLCLEANTEAM001"</span>,</span><span class="ln" style="--hang:0ch">    <span class="arg">message</span>=<span class="str">"Use COALESCE instead of IFNULL"</span>,</span><span class="ln" style="--hang:0ch">    …</span><span class="ln" style="--hang:0ch">)</span><span class="ln" style="--hang:0ch"><span class="kw">def</span> <span class="fn">prefer_coalesce</span>(…): …</span><span class="ln" style="--hang:0ch"> </span><span class="ln" style="--hang:0ch"><span class="cmd">sqlclean check</span></span><span class="ln" style="--hang:7ch"><span class="bad">error[XSQLCLEANTEAM001]</span>: Use COALESCE instead of IFNULL</span><span class="ln" style="--hang:0ch">  --&gt; models/discounts.sql:1:8</span><span class="ln" style="--hang:0ch">   |</span><span class="ln" style="--hang:0ch"> 1 | SELECT IFNULL(discount, 0) FROM orders</span><span class="ln" style="--hang:0ch">   |        <span class="bad">^^^^^^</span></span><span class="ln" style="--hang:10ch"><span class="dim">  = help:</span> Write COALESCE(value, fallback).</span><span class="ln" style="--hang:0ch"> </span><span class="ln" style="--hang:0ch">Found 1 problem.</span></pre></div></div></div>
 			</div>
 
-			<section>
+			<section class="speed" aria-labelledby="speed-title">
 				<div class="wrap">
-					<div class="section-head">
-						<h2>Where SQL review goes wrong</h2>
+					<div class="speed-head">
+						<h2 id="speed-title">Under a second, in a fifth of the memory</h2>
+						<a href="/docs/benchmarks/">How we measured →</a>
 					</div>
-					<div class="problem">
-						<div class="card">
-							<h3>Some bugs are right there in the text</h3>
-							<p><code>WHERE x = NULL</code> runs without an error and matches no rows.</p>
+					<div class="speed-rows">
+						<div class="speed-row">
+							<h3>10,282 SQL files · lint</h3>
+							<dl>
+								<div class="lead"><dt>sqlclean</dt><dd><span class="track"><span class="bar" style="width: 2.0%"></span></span><span class="time">0.81 s</span></dd></div>
+								<div><dt>sqruff</dt><dd><span class="track"><span class="bar" style="width: 100.0%"></span></span><span class="time">41.0 s</span></dd></div>
+							</dl>
 						</div>
-						<div class="card">
-							<h3>Style eats review time</h3>
-							<p>Reviewers argue about commas and casing instead of the logic.</p>
+						<div class="speed-row">
+							<h3>10,282 SQL files · peak memory</h3>
+							<dl>
+								<div class="lead"><dt>sqlclean</dt><dd><span class="track"><span class="bar" style="width: 4.8%"></span></span><span class="time">48 MiB</span></dd></div>
+								<div><dt>sqruff</dt><dd><span class="track"><span class="bar" style="width: 23.7%"></span></span><span class="time">235 MiB</span></dd></div>
+								<div><dt>SQLFluff</dt><dd><span class="track"><span class="bar" style="width: 100.0%"></span></span><span class="time">992 MiB</span></dd></div>
+							</dl>
 						</div>
-						<div class="card">
-							<h3>House style is unwritten</h3>
-							<p>"Use COALESCE, not IFNULL" is only a convention until a tool checks it.</p>
-						</div>
-						<div class="card">
-							<h3>Autofixes you can't trust</h3>
-							<p>A fix that changes which rows match is a bug, not a cleanup.</p>
+						<div class="speed-row">
+							<h3>10,282 SQL files · lint again, nothing changed</h3>
+							<dl>
+								<div class="lead"><dt>sqlclean</dt><dd><span class="track"><span class="bar" style="width: 0.6%"></span></span><span class="time">0.23 s</span></dd></div>
+								<div><dt>sqruff</dt><dd><span class="track"><span class="bar" style="width: 100.0%"></span><span class="note">no result cache</span></span><span class="time">41.0 s</span></dd></div>
+							</dl>
 						</div>
 					</div>
 				</div>
@@ -105,272 +112,84 @@
 				<div class="wrap">
 					<div class="section-head">
 						<h2>From a messy query to a clean one</h2>
-						<p>Check, fix and format, then keep it that way with your own Rules, in CI and before every commit.</p>
+						<p>Check, fix and format, then keep it that way with your own Rules.</p>
 					</div>
 
 					<div class="steps">
 						<p class="step-group">Find the problems</p>
 						<div class="step">
 							<div class="step-text">
-								<span class="num">01 · Catch common mistakes</span>
+								<span class="num">01 · Catch mistakes</span>
 								<h3>Flag the SQL traps reviewers miss</h3>
-								<p>
-									Default Rules flag comparisons with <code>NULL</code>, <code>NOT IN</code> lists that contain
-									<code>NULL</code>, and <code>ROW_NUMBER</code> with no deterministic order. Each finding points at the
-									exact characters and says what to write instead.
-								</p>
+								<p>Default Rules point at the exact characters and say what to write instead.</p>
 								<p class="more"><a href="/docs/rules/overview/">How Rules work →</a></p>
 							</div>
-<pre class="terminal"><span class="cmd">sqlclean check</span>
-<span class="bad">error[SQLCLEAN018]</span>: ROW_NUMBER has no deterministic ordering
-  --&gt; models/open_orders.sql:2:3
-   |
- 2 |   ROW_NUMBER() OVER (PARTITION BY o.customer_id) AS order_rank
-   |   <span class="bad">^^^^^^^^^^</span>
-  <span class="dim">= help:</span> Add ORDER BY with a stable tie-breaker inside the window specification.
-
-<span class="bad">error[SQLCLEAN001]</span>: Comparison with NULL is never true
-  --&gt; models/open_orders.sql:4:22
-   |
- 4 | WHERE o.cancelled_at = NULL
-   |                      <span class="bad">^</span>
-  <span class="dim">= help:</span> Use IS NULL or IS NOT NULL when testing for NULL.
-  <span class="dim">= fix:</span> available with `sqlclean fix --unsafe-fixes`
-
-<span class="bad">error[SQLCLEAN019]</span>: NOT IN list contains NULL and can reject every row
-  --&gt; models/open_orders.sql:5:16
-   |
- 5 |   AND o.status NOT IN ('refunded', NULL)
-   |                <span class="bad">^^^</span>
-  <span class="dim">= help:</span> Remove NULL from the list or express the anti-join with a NULL-safe NOT EXISTS.
-
-Found 3 problems (1 fixable with `sqlclean fix --unsafe-fixes`).</pre>
+<pre class="terminal"><span class="ln" style="--hang:4ch"><span class="cmd">sqlclean check models/open_orders.sql</span></span><span class="ln" style="--hang:7ch"><span class="bad">error[SQLCLEAN018]</span>: ROW_NUMBER has no deterministic ordering</span><span class="ln" style="--hang:6ch">  --&gt; models/open_orders.sql:1:18</span><span class="ln" style="--hang:7ch">   |</span><span class="ln" style="--hang:5ch"> 1 | SELECT order_id, ROW_NUMBER() OVER (PARTITION BY customer_id) AS order_rank</span><span class="ln" style="--hang:7ch">   |                  <span class="bad">^^^^^^^^^^</span></span><span class="ln" style="--hang:10ch"><span class="dim">  = help:</span> Add ORDER BY with a stable tie-breaker inside the window specification.</span><span class="ln" style="--hang:0ch"> </span><span class="ln" style="--hang:7ch"><span class="bad">error[SQLCLEAN001]</span>: Comparison with NULL is never true</span><span class="ln" style="--hang:6ch">  --&gt; models/open_orders.sql:3:20</span><span class="ln" style="--hang:7ch">   |</span><span class="ln" style="--hang:5ch"> 3 | WHERE cancelled_at = NULL</span><span class="ln" style="--hang:7ch">   |                    <span class="bad">^</span></span><span class="ln" style="--hang:10ch"><span class="dim">  = help:</span> Use IS NULL or IS NOT NULL when testing for NULL.</span><span class="ln" style="--hang:9ch"><span class="dim">  = fix:</span> available with `sqlclean fix --unsafe-fixes`</span><span class="ln" style="--hang:0ch"> </span><span class="ln" style="--hang:4ch">Found 2 problems (1 fixable with `sqlclean fix --unsafe-fixes`).</span></pre>
 						</div>
 
 						<p class="step-group">Fix them</p>
 						<div class="step">
 							<div class="step-text">
 								<span class="num">02 · Fix safely</span>
-								<h3>Apply safe fixes, and hold back the rest</h3>
-								<p>
-									<code>sqlclean fix</code> applies safe fixes until the file is stable, then formats it. A fix that can
-									change which rows match, like <code>= NULL</code> to <code>IS NULL</code>, waits for
-									<code>--unsafe-fixes</code>. A pass that would break parsing is thrown away.
-								</p>
+								<h3>Apply safe fixes, hold back the rest</h3>
+								<p>A fix that could change which rows match, like <code>= NULL</code> to <code>IS NULL</code>, waits for <code>--unsafe-fixes</code>.</p>
 								<p class="more"><a href="/docs/cli/fix/">How fixing works →</a></p>
 							</div>
-<pre class="terminal"><span class="cmd">sqlclean fix --unsafe-fixes --diff</span>
-<span class="dim">--- a/models/open_orders.sql</span>
-<span class="dim">+++ b/models/open_orders.sql</span>
-<span class="dim">@@ -1,5 +1,8 @@</span>
-<span class="bad">-SELECT o.order_id, o.customer_id, o.total_cents,</span>
-<span class="bad">-  ROW_NUMBER() OVER (PARTITION BY o.customer_id) AS order_rank</span>
-<span class="ok">+SELECT</span>
-<span class="ok">+    o.order_id,</span>
-<span class="ok">+    o.customer_id,</span>
-<span class="ok">+    o.total_cents,</span>
-<span class="ok">+    ROW_NUMBER() OVER (PARTITION BY o.customer_id) AS order_rank</span>
- FROM orders o
-<span class="bad">-WHERE o.cancelled_at = NULL</span>
-<span class="bad">-  AND o.status NOT IN ('refunded', NULL)</span>
-<span class="ok">+WHERE</span>
-<span class="ok">+    o.cancelled_at IS NULL AND o.status NOT IN ('refunded', NULL)</span>
-Would fix 1 problem(s) and change 1 file(s).</pre>
+<pre class="terminal"><span class="ln" style="--hang:4ch"><span class="cmd">sqlclean fix --unsafe-fixes --diff models/open_orders.sql</span></span><span class="ln" style="--hang:4ch"><span class="dim">--- a/models/open_orders.sql</span></span><span class="ln" style="--hang:4ch"><span class="dim">+++ b/models/open_orders.sql</span></span><span class="ln" style="--hang:4ch"><span class="dim">@@ -1,3 +1,5 @@</span></span><span class="ln" style="--hang:4ch"><span class="bad">-SELECT order_id, ROW_NUMBER() OVER (PARTITION BY customer_id) AS order_rank</span></span><span class="ln" style="--hang:4ch"><span class="ok">+SELECT</span></span><span class="ln" style="--hang:4ch"><span class="ok">+    order_id,</span></span><span class="ln" style="--hang:4ch"><span class="ok">+    ROW_NUMBER() OVER (PARTITION BY customer_id) AS order_rank</span></span><span class="ln" style="--hang:5ch"> FROM orders</span><span class="ln" style="--hang:4ch"><span class="bad">-WHERE cancelled_at = NULL</span></span><span class="ln" style="--hang:4ch"><span class="ok">+WHERE cancelled_at IS NULL</span></span><span class="ln" style="--hang:4ch">Would fix 1 problem(s) and change 1 file(s).</span></pre>
 						</div>
 
 						<div class="step">
 							<div class="step-text">
-								<span class="num">03 · One canonical format</span>
-								<h3>Stop arguing about layout</h3>
-								<p>
-									Every statement gets the same layout: upper-case keywords, one column per line and each clause on its
-									own line. Formatting a formatted file changes nothing, and SQL the formatter can't lay out safely is reported and left as it is.
-								</p>
+								<span class="num">03 · Format</span>
+								<h3>One layout for every file</h3>
+								<p>Upper-case keywords, one column per line and every clause on its own line.</p>
 								<p class="more"><a href="/docs/formatting/">How formatting works →</a></p>
 							</div>
-<pre class="terminal"><span class="cmd">sqlclean format --diff models/revenue.sql</span>
-<span class="dim">--- a/models/revenue.sql</span>
-<span class="dim">+++ b/models/revenue.sql</span>
-<span class="dim">@@ -1,3 +1,17 @@</span>
-<span class="bad">-with paid as (select order_id, sum(amount_cents) as paid_cents from payments where status = 'paid' group by order_id)</span>
-<span class="bad">-select o.order_id, o.ordered_at::date as order_date, coalesce(p.paid_cents, 0) as paid_cents</span>
-<span class="bad">-from orders o left join paid p on p.order_id = o.order_id</span>
-<span class="ok">+WITH paid AS (</span>
-<span class="ok">+    SELECT</span>
-<span class="ok">+        order_id,</span>
-<span class="ok">+        SUM(amount_cents) AS paid_cents</span>
-<span class="ok">+    FROM payments</span>
-<span class="ok">+    WHERE status = 'paid'</span>
-<span class="ok">+    GROUP BY</span>
-<span class="ok">+        order_id</span>
-<span class="ok">+)</span>
-<span class="ok">+</span>
-<span class="ok">+SELECT</span>
-<span class="ok">+    o.order_id,</span>
-<span class="ok">+    o.ordered_at::date AS order_date,</span>
-<span class="ok">+    COALESCE(p.paid_cents, 0) AS paid_cents</span>
-<span class="ok">+FROM orders o</span>
-<span class="ok">+LEFT JOIN paid p</span>
-<span class="ok">+    ON p.order_id = o.order_id</span>
-1 file(s) would be reformatted, 0 file(s) already formatted.</pre>
+<pre class="terminal"><span class="ln" style="--hang:4ch"><span class="cmd">sqlclean format --diff models/revenue.sql</span></span><span class="ln" style="--hang:4ch"><span class="dim">--- a/models/revenue.sql</span></span><span class="ln" style="--hang:4ch"><span class="dim">+++ b/models/revenue.sql</span></span><span class="ln" style="--hang:4ch"><span class="dim">@@ -1,3 +1,6 @@</span></span><span class="ln" style="--hang:4ch"><span class="bad">-select o.order_id, coalesce(sum(p.amount_cents), 0) as paid_cents</span></span><span class="ln" style="--hang:4ch"><span class="bad">-from orders o left join payments p on p.order_id = o.order_id</span></span><span class="ln" style="--hang:4ch"><span class="bad">-group by o.order_id</span></span><span class="ln" style="--hang:4ch"><span class="ok">+SELECT</span></span><span class="ln" style="--hang:4ch"><span class="ok">+    o.order_id,</span></span><span class="ln" style="--hang:4ch"><span class="ok">+    COALESCE(SUM(p.amount_cents), 0) AS paid_cents</span></span><span class="ln" style="--hang:4ch"><span class="ok">+FROM orders o</span></span><span class="ln" style="--hang:4ch"><span class="ok">+LEFT JOIN payments p ON p.order_id = o.order_id</span></span><span class="ln" style="--hang:4ch"><span class="ok">+GROUP BY o.order_id</span></span><span class="ln" style="--hang:4ch">1 file(s) would be reformatted, 0 file(s) already formatted.</span></pre>
 						</div>
 
 						<p class="step-group">Keep them fixed</p>
 						<div class="step">
 							<div class="step-text">
-								<span class="num">04 · Encode your house style</span>
+								<span class="num">04 · Your own Rules</span>
 								<h3>Write your conventions as Rules</h3>
-								<p>
-									A custom Rule is a Python function over statement facts, already parsed and located for you.
-									This team uses COALESCE instead of IFNULL to keep queries portable. The Rule reads function calls,
-									not comments or strings. No extra dependencies, no automatic rewrite: the author chooses the replacement.
-								</p>
+								<p>A custom Rule is a plain Python function over SQL that is already parsed.</p>
 								<p class="more"><a href="/docs/custom-rules/overview/">Write a custom Rule →</a></p>
 							</div>
-<pre class="terminal"><span class="cm"># sql_rules/team.py</span>
-<span class="kw">from</span> sqlclean <span class="kw">import</span> <span class="ty">Finding</span>, <span class="ty">RuleContext</span>, <span class="ty">Statement</span>, rule
-
-
-<span class="fn">@rule</span>(
-    <span class="arg">code</span>=<span class="str">&quot;XSQLCLEANTEAM001&quot;</span>,
-    <span class="arg">message</span>=<span class="str">&quot;Use COALESCE instead of IFNULL&quot;</span>,
-    <span class="arg">remediation</span>=<span class="str">&quot;Write COALESCE(value, fallback).&quot;</span>,
-    <span class="arg">enabled_by_default</span>=<span class="kw">True</span>,
-)
-<span class="kw">def</span> <span class="fn">prefer_coalesce</span>(*, statement: <span class="ty">Statement</span>, ctx: <span class="ty">RuleContext</span>) -&gt; <span class="ty">list</span>[<span class="ty">Finding</span>]:
-    <span class="kw">return</span> [
-        ctx.finding(<span class="arg">subject</span>=statement, <span class="arg">node</span>=function)
-        <span class="kw">for</span> function <span class="kw">in</span> statement.functions
-        <span class="kw">if</span> function.name.upper() == <span class="str">&quot;IFNULL&quot;</span>
-    ]
-
-<span class="cm"># sqlclean.toml: [rules] custom = ["sql_rules"]</span>
-<span class="cm"># orders.sql</span>
-SELECT IFNULL(discount, 0) FROM orders;
-
-<span class="cmd">sqlclean check</span>
-<span class="bad">error[XSQLCLEANTEAM001]</span>: Use COALESCE instead of IFNULL
-  --&gt; orders.sql:1:8
-   |
- 1 | SELECT IFNULL(discount, 0) FROM orders;
-   |        <span class="bad">^^^^^^</span>
-  <span class="dim">= help:</span> Write COALESCE(value, fallback).</pre>
+<pre class="terminal"><span class="ln" style="--hang:4ch"><span class="cm"># sql_rules/team.py</span></span><span class="ln" style="--hang:4ch"><span class="fn">@rule</span>(</span><span class="ln" style="--hang:8ch">    <span class="arg">code</span>=<span class="str">&quot;XSQLCLEANTEAM001&quot;</span>,</span><span class="ln" style="--hang:8ch">    <span class="arg">message</span>=<span class="str">&quot;Use COALESCE instead of IFNULL&quot;</span>,</span><span class="ln" style="--hang:8ch">    <span class="arg">remediation</span>=<span class="str">&quot;Write COALESCE(value, fallback).&quot;</span>,</span><span class="ln" style="--hang:8ch">    <span class="arg">enabled_by_default</span>=<span class="kw">True</span>,</span><span class="ln" style="--hang:4ch">)</span><span class="ln" style="--hang:4ch"><span class="kw">def</span> <span class="fn">prefer_coalesce</span>(*, statement: <span class="ty">Statement</span>, ctx: <span class="ty">RuleContext</span>) -&gt; <span class="ty">list</span>[<span class="ty">Finding</span>]:</span><span class="ln" style="--hang:8ch">    <span class="kw">return</span> [</span><span class="ln" style="--hang:12ch">        ctx.finding(<span class="arg">subject</span>=statement, <span class="arg">node</span>=function)</span><span class="ln" style="--hang:12ch">        <span class="kw">for</span> function <span class="kw">in</span> statement.functions</span><span class="ln" style="--hang:12ch">        <span class="kw">if</span> function.name.upper() == <span class="str">&quot;IFNULL&quot;</span></span><span class="ln" style="--hang:8ch">    ]</span><span class="ln" style="--hang:0ch"> </span><span class="ln" style="--hang:4ch"><span class="cmd">sqlclean check models/discounts.sql</span></span><span class="ln" style="--hang:7ch"><span class="bad">error[XSQLCLEANTEAM001]</span>: Use COALESCE instead of IFNULL</span><span class="ln" style="--hang:6ch">  --&gt; models/discounts.sql:1:8</span><span class="ln" style="--hang:7ch">   |</span><span class="ln" style="--hang:5ch"> 1 | SELECT IFNULL(discount, 0) FROM orders</span><span class="ln" style="--hang:7ch">   |        <span class="bad">^^^^^^</span></span><span class="ln" style="--hang:10ch"><span class="dim">  = help:</span> Write COALESCE(value, fallback).</span></pre>
 						</div>
 
 						<div class="step">
 							<div class="step-text">
-								<span class="num">05 · Test your Rules</span>
-								<h3>Rules with tests, like any other code</h3>
-								<p>
-									<code>sqlclean.testing</code> parses each case with the same engine as <code>sqlclean check</code> and
-									fails when the number of findings is wrong. It runs every case twice, in opposite file orders, to catch
-									Rules that aren't deterministic.
-								</p>
+								<span class="num">05 · Test Rules</span>
+								<h3>Test Rules like any other code</h3>
+								<p><code>sqlclean.testing</code> checks each case with the same engine as <code>sqlclean check</code>.</p>
 								<p class="more"><a href="/docs/custom-rules/testing/">Test a custom Rule →</a></p>
 							</div>
-<pre class="terminal"><span class="cm"># tests/test_team.py</span>
-<span class="kw">from</span> sql_rules.team <span class="kw">import</span> prefer_coalesce
-<span class="kw">from</span> sqlclean.testing <span class="kw">import</span> <span class="ty">RuleCase</span>, evaluate_rule
-
-
-<span class="kw">def</span> <span class="fn">test_ifnull_is_reported</span>() -&gt; <span class="kw">None</span>:
-    evaluate_rule(
-        <span class="arg">rule</span>=prefer_coalesce,
-        <span class="arg">test_case</span>=<span class="ty">RuleCase</span>(
-            <span class="arg">description</span>=<span class="str">&quot;prefer portable null handling&quot;</span>,
-            <span class="arg">source</span>=<span class="str">&quot;SELECT IFNULL(discount, 0) FROM orders;&quot;</span>,
-            <span class="arg">expected_finding_count</span>=<span class="num">1</span>,
-        ),
-    )
-
-<span class="cmd">pytest tests</span>
-.                                                     [100%]
-<span class="ok">1 passed</span></pre>
+<pre class="terminal"><span class="ln" style="--hang:4ch"><span class="cm"># tests/test_team.py</span></span><span class="ln" style="--hang:4ch"><span class="kw">from</span> sql_rules.team <span class="kw">import</span> prefer_coalesce</span><span class="ln" style="--hang:4ch"><span class="kw">from</span> sqlclean.testing <span class="kw">import</span> <span class="ty">RuleCase</span>, evaluate_rule</span><span class="ln" style="--hang:0ch"> </span><span class="ln" style="--hang:4ch"><span class="kw">def</span> <span class="fn">test_ifnull_is_reported</span>() -&gt; <span class="kw">None</span>:</span><span class="ln" style="--hang:8ch">    evaluate_rule(</span><span class="ln" style="--hang:12ch">        <span class="arg">rule</span>=prefer_coalesce,</span><span class="ln" style="--hang:12ch">        <span class="arg">test_case</span>=<span class="ty">RuleCase</span>(</span><span class="ln" style="--hang:16ch">            <span class="arg">description</span>=<span class="str">&quot;prefer portable null handling&quot;</span>,</span><span class="ln" style="--hang:16ch">            <span class="arg">source</span>=<span class="str">&quot;SELECT IFNULL(discount, 0) FROM orders;&quot;</span>,</span><span class="ln" style="--hang:16ch">            <span class="arg">expected_finding_count</span>=<span class="num">1</span>,</span><span class="ln" style="--hang:12ch">        ),</span><span class="ln" style="--hang:8ch">    )</span><span class="ln" style="--hang:0ch"> </span><span class="ln" style="--hang:4ch"><span class="cmd">pytest -q tests</span></span><span class="ln" style="--hang:4ch">.                                                                        [100%]</span><span class="ln" style="--hang:4ch"><span class="ok">1 passed in 0.02s</span></span></pre>
 						</div>
 
 						<div class="step">
 							<div class="step-text">
-								<span class="num">06 · Review every exception</span>
+								<span class="num">06 · Exceptions</span>
 								<h3>Allow a finding once, with a reason</h3>
-								<p>
-									An exception allows one Rule in one file, and for a cross join, one relation, with a reason a reviewer
-									can read. When the SQL changes and the exception no longer matches, <code>sqlclean check</code> fails
-									until it is removed, so allowances never outlive the code they covered.
-								</p>
+								<p>An exception that stops matching fails the check, so it can't outlive the SQL it covered.</p>
 								<p class="more"><a href="/docs/rules/overview/">How exceptions work →</a></p>
 							</div>
-<pre class="terminal"><span class="cm"># sqlclean.toml</span>
-[[rules.rule_exceptions]]
-<span class="arg">rule</span> = <span class="str">&quot;SQLCLEAN038&quot;</span>
-<span class="arg">path</span> = <span class="str">&quot;models/marts/calendar.sql&quot;</span>
-<span class="arg">relation</span> = <span class="str">&quot;regions&quot;</span>
-<span class="arg">reason</span> = <span class="str">&quot;Every date is reported for every region.&quot;</span>
-
-<span class="cmd">sqlclean check</span>
-<span class="bad">error[SQLCLEAN038]</span>: CROSS JOIN with `markets` creates an explicit cartesian product
-  --&gt; models/marts/calendar.sql:5:1
-   |
- 5 | CROSS JOIN markets r
-   | <span class="bad">^^^^^</span>
-  <span class="dim">= help:</span> Use a keyed JOIN, or make one side provably at most one row <span class="dim">…</span>
-
-<span class="bad">error</span>: stale rule exception: SQLCLEAN038 in models/marts/calendar.sql for relation regions
-  matches no finding; remove it from sqlclean.toml</pre>
+<pre class="terminal"><span class="ln" style="--hang:4ch"><span class="cm"># sqlclean.toml</span></span><span class="ln" style="--hang:4ch">[[rules.rule_exceptions]]</span><span class="ln" style="--hang:4ch"><span class="arg">rule</span> = <span class="str">&quot;SQLCLEAN038&quot;</span></span><span class="ln" style="--hang:4ch"><span class="arg">path</span> = <span class="str">&quot;models/calendar.sql&quot;</span></span><span class="ln" style="--hang:4ch"><span class="arg">relation</span> = <span class="str">&quot;regions&quot;</span></span><span class="ln" style="--hang:4ch"><span class="arg">reason</span> = <span class="str">&quot;Every day is reported for every region.&quot;</span></span><span class="ln" style="--hang:0ch"> </span><span class="ln" style="--hang:4ch"><span class="cm"># the CROSS JOIN is now a keyed join</span></span><span class="ln" style="--hang:4ch"><span class="cmd">sqlclean check --select SQLCLEAN038 models/calendar.sql</span></span><span class="ln" style="--hang:7ch"><span class="bad">error</span>: stale rule exception: SQLCLEAN038 in models/calendar.sql for relation regions matches no finding; remove it from sqlclean.toml</span><span class="ln" style="--hang:0ch"> </span><span class="ln" style="--hang:4ch">Found 1 problem.</span></pre>
 						</div>
 
 						<div class="step">
 							<div class="step-text">
-								<span class="num">07 · Run it everywhere</span>
+								<span class="num">07 · CI</span>
 								<h3>Before every commit and in CI</h3>
-								<p>
-									Ready-made pre-commit hooks check, fix or format staged SQL. In CI, <code>sqlclean check</code> exits
-									non-zero on findings and writes SARIF for code-scanning annotations, or JSON for anything else.
-								</p>
+								<p>Pre-commit hooks fix and format staged SQL. In CI, <code>check</code> fails on findings and writes SARIF or JSON.</p>
 								<p class="more"><a href="/docs/integrations/">Set up CI and pre-commit →</a></p>
 							</div>
-<pre class="terminal"><span class="cm"># .pre-commit-config.yaml</span>
-<span class="arg">repos</span>:
-  - <span class="arg">repo</span>: https://github.com/sqlstack-io/sqlclean
-    <span class="arg">rev</span>: v0.0.1
-    <span class="arg">hooks</span>:
-      - <span class="arg">id</span>: sqlclean-fix
-      - <span class="arg">id</span>: sqlclean-format
-
-<span class="cmd">sqlclean check --output-format sarif &gt; sqlclean.sarif</span>
-{
-  <span class="str">&quot;version&quot;</span>: <span class="str">&quot;2.1.0&quot;</span>,
-  <span class="str">&quot;runs&quot;</span>: [{
-    <span class="str">&quot;tool&quot;</span>: { <span class="str">&quot;driver&quot;</span>: { <span class="str">&quot;name&quot;</span>: <span class="str">&quot;sqlclean&quot;</span>, <span class="dim">…</span> } },
-    <span class="str">&quot;results&quot;</span>: [{
-      <span class="str">&quot;ruleId&quot;</span>: <span class="str">&quot;XSQLCLEANTEAM001&quot;</span>,
-      <span class="str">&quot;message&quot;</span>: { <span class="str">&quot;text&quot;</span>: <span class="str">&quot;Use COALESCE instead of IFNULL. Write COALESCE(value, fallback).&quot;</span> },
-      <span class="dim">…</span></pre>
+<pre class="terminal"><span class="ln" style="--hang:4ch"><span class="cm"># .pre-commit-config.yaml</span></span><span class="ln" style="--hang:4ch"><span class="arg">repos</span>:</span><span class="ln" style="--hang:6ch">  - <span class="arg">repo</span>: https://github.com/sqlstack-io/sqlclean</span><span class="ln" style="--hang:8ch">    <span class="arg">rev</span>: v0.12.5</span><span class="ln" style="--hang:8ch">    <span class="arg">hooks</span>:</span><span class="ln" style="--hang:10ch">      - <span class="arg">id</span>: sqlclean-fix</span><span class="ln" style="--hang:10ch">      - <span class="arg">id</span>: sqlclean-format</span><span class="ln" style="--hang:0ch"> </span><span class="ln" style="--hang:4ch"><span class="cmd">sqlclean check --output-format sarif &gt; sqlclean.sarif</span></span><span class="ln" style="--hang:4ch"><span class="cmd">head -3 sqlclean.sarif</span></span><span class="ln" style="--hang:4ch">{</span><span class="ln" style="--hang:6ch">  <span class="str">&quot;$schema&quot;</span>: <span class="str">&quot;https://json.schemastore.org/sarif-2.1.0.json&quot;</span>,</span><span class="ln" style="--hang:6ch">  <span class="str">&quot;version&quot;</span>: <span class="str">&quot;2.1.0&quot;</span>,</span></pre>
 						</div>
 					</div>
-					<p class="caption">Each panel shows actual <code>sqlclean</code> output on a small example project, cut down to the findings that matter.</p>
-				</div>
-			</section>
-
-			<section>
-				<div class="wrap">
-					<div class="section-head">
-						<h2>Fast, and still yours to extend</h2>
-						<p>Measured against sqruff 0.44.0 on the same 10,282 Snowflake SQL files. <a href="/docs/benchmarks/">See the benchmark →</a></p>
-					</div>
-					<div class="grid">
-						<div class="item">
-							<h3>50× faster than sqruff</h3>
-							<p><code>sqlclean check</code> takes 0.8 s, sqruff 41 s and SQLFluff 15 minutes. Unchanged files come from the cache, so a rerun takes 0.2 s.</p>
-						</div>
-						<div class="item">
-							<h3>Custom Rules in plain Python</h3>
-							<p>A Rule is a Python function over the tables, joins and columns of each query. The Rust engine parses the SQL and builds those facts, so Python only runs your logic: three custom Rules check the same files in 2.3 s.</p>
-						</div>
-						<div class="item">
-							<h3>Safe fixes by default</h3>
-							<p>A fix that could change which rows a query returns waits for <code>--unsafe-fixes</code>. A fix that breaks parsing is thrown away.</p>
-						</div>
-					</div>
+					<p class="caption">Each panel shows real <code>sqlclean</code> output on a small example project.</p>
 				</div>
 			</section>
 
@@ -379,12 +198,10 @@ SELECT IFNULL(discount, 0) FROM orders;
 					<div>
 						<h2>Start in a minute</h2>
 						<p class="lede">
-							Install it, point it at your SQL, and add a <code>sqlclean.toml</code> when you want to choose a dialect
-							or Rules.
+							Install it and point it at your SQL. Add a <code>sqlclean.toml</code> to pick a dialect or Rules.
 						</p>
 						<ul>
 							<li>No account, server or plugins to set up.</li>
-							<li>Custom Rules run in the same Python environment as the command.</li>
 							<li>Free and open source, with no paid tier.</li>
 						</ul>
 						<div class="adapters" aria-label="Some supported dialects">
@@ -413,7 +230,7 @@ Fixed 1 problem(s) and changed 1 file(s).
 			<section class="closing">
 				<div class="wrap">
 					<h2>Make clean SQL the default</h2>
-					<p>Browse every Rule with examples, then set up configuration, custom Rules and CI.</p>
+					<p>Browse every Rule with examples, then set it up in CI.</p>
 					<div class="actions">
 						<a class="button primary" href="/docs/">Read the docs</a>
 						<a class="button" href="/docs/quickstart/">Quickstart</a>
@@ -465,6 +282,59 @@ Fixed 1 problem(s) and changed 1 file(s).
 					});
 				});
 			});
+		</script>
+		<script>
+			// On wide screens the walkthrough shows one step at a time, picked from a list of all seven.
+			(function () {
+				var steps = document.querySelector('.steps');
+				if (!steps) return;
+				var stepper = document.createElement('div');
+				stepper.className = 'stepper';
+				var nav = document.createElement('nav');
+				nav.className = 'step-nav';
+				nav.setAttribute('aria-label', 'Walkthrough steps');
+				var pairs = [];
+				function show(step) {
+					pairs.forEach(function (pair) {
+						var on = pair[1] === step;
+						pair[1].classList.toggle('is-active', on);
+						if (on) pair[0].setAttribute('aria-current', 'step');
+						else pair[0].removeAttribute('aria-current');
+						pair[0].setAttribute('aria-expanded', String(on));
+					});
+				}
+				Array.prototype.forEach.call(steps.children, function (el) {
+					if (el.classList.contains('step-group')) {
+						var group = document.createElement('p');
+						group.className = 'step-nav-group';
+						group.textContent = el.textContent;
+						nav.append(group);
+					} else if (el.classList.contains('step')) {
+						var button = document.createElement('button');
+						button.type = 'button';
+						var n = document.createElement('span');
+						n.className = 'n';
+						var label = el.querySelector('.num').textContent.split('·');
+						n.textContent = label[0].trim();
+						var t = document.createElement('span');
+						t.textContent = label[1].trim();
+						button.append(n, t);
+						el.id = el.id || 'step-' + label[0].trim();
+						el.tabIndex = -1;
+						button.setAttribute('aria-controls', el.id);
+						button.addEventListener('click', function () {
+							show(el);
+							// Screen readers follow focus to the step that just appeared.
+							el.focus({ preventScroll: true });
+						});
+						nav.append(button);
+						pairs.push([button, el]);
+					}
+				});
+				steps.before(stepper);
+				stepper.append(nav, steps);
+				show(pairs[0][1]);
+			})();
 		</script>
 		<script>
 			// Hero: the SQLClean mark in dots, three discs turning slowly with the leaf across their front.
