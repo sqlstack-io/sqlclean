@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.12.6](https://github.com/sqlstack-io/sqlclean/compare/v0.12.5...v0.12.6) (2026-12-03)
+
+
+### Bug Fixes
+
+* **website:** restore the import in the homepage's custom Rule example ([#121](https://github.com/sqlstack-io/sqlclean/issues/121)) ([19f064d](https://github.com/sqlstack-io/sqlclean/commit/19f064d8a939f43312fdfb626c69f46b74427104))
+
+
+### Documentation
+
+* **website:** give the Rules and Custom Rules pages their real titles ([#119](https://github.com/sqlstack-io/sqlclean/issues/119)) ([2257e2b](https://github.com/sqlstack-io/sqlclean/commit/2257e2bc376cd84de952774b546ff453f2e1a18c))
+
 ## [0.12.5](https://github.com/sqlstack-io/sqlclean/compare/v0.12.4...v0.12.5) (2026-12-01)
 
 
