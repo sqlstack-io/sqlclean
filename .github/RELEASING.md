@@ -13,7 +13,9 @@ touches it.
 
 Release Please keeps a release pull request open on `main`. Merging it tags `v0.MINOR.PATCH` and
 dispatches `publish.yml`, which builds the `sqlclean-cli` wheels and both sdists and publishes
-`sqlclean` and `sqlclean-cli` to PyPI.
+`sqlclean` and `sqlclean-cli` to PyPI. Every Release Please run on `main` then checks the newest
+release with `.github/scripts/publish_release.sh`, so a release that an API error left unpublished
+is published by the next run; `--dry-run` shows what it would do.
 
 Release Please counts every Conventional Commit on `main` since the last release, whatever its
 type: `docs:` and `chore:` commits bump the patch version even though their changelog sections
