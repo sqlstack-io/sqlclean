@@ -16508,19 +16508,19 @@
 2751	duckdb	
 2751	postgres	
 2751	sqlite	
-2751	bigquery	ERR
+2751	bigquery	
 2751	databricks	
 2752	snowflake	
 2752	duckdb	
 2752	postgres	
 2752	sqlite	
-2752	bigquery	ERR
+2752	bigquery	
 2752	databricks	
 2753	snowflake	
 2753	duckdb	
 2753	postgres	
 2753	sqlite	
-2753	bigquery	ERR
+2753	bigquery	
 2753	databricks	ERR
 2754	snowflake	
 2754	duckdb	
@@ -17570,7 +17570,7 @@
 2928	duckdb	
 2928	postgres	
 2928	sqlite	
-2928	bigquery	ERR
+2928	bigquery	
 2928	databricks	ERR
 2929	snowflake	ERR
 2929	duckdb	ERR
@@ -19328,7 +19328,7 @@
 3221	duckdb	
 3221	postgres	ERR
 3221	sqlite	
-3221	bigquery	ERR
+3221	bigquery	
 3221	databricks	ERR
 3222	snowflake	
 3222	duckdb	
@@ -20504,7 +20504,7 @@
 3417	duckdb	
 3417	postgres	
 3417	sqlite	
-3417	bigquery	ERR
+3417	bigquery	
 3417	databricks	
 3418	snowflake	
 3418	duckdb	
@@ -20666,7 +20666,7 @@
 3444	duckdb	
 3444	postgres	
 3444	sqlite	
-3444	bigquery	ERR
+3444	bigquery	
 3444	databricks	
 3445	snowflake	
 3445	duckdb	
@@ -55436,13 +55436,13 @@
 9239	duckdb	
 9239	postgres	
 9239	sqlite	
-9239	bigquery	ERR
+9239	bigquery	
 9239	databricks	
 9240	snowflake	
 9240	duckdb	
 9240	postgres	
 9240	sqlite	
-9240	bigquery	ERR
+9240	bigquery	
 9240	databricks	
 9241	snowflake	
 9241	duckdb	
@@ -62150,7 +62150,7 @@
 10358	duckdb	
 10358	postgres	
 10358	sqlite	
-10358	bigquery	ERR
+10358	bigquery	
 10358	databricks	
 10359	snowflake	
 10359	duckdb	
@@ -64364,7 +64364,7 @@
 10727	duckdb	
 10727	postgres	
 10727	sqlite	
-10727	bigquery	ERR
+10727	bigquery	
 10727	databricks	
 10728	snowflake	ERR
 10728	duckdb	
@@ -77942,7 +77942,7 @@
 12990	duckdb	
 12990	postgres	
 12990	sqlite	
-12990	bigquery	ERR
+12990	bigquery	
 12990	databricks	
 12991	snowflake	041@26:28#2e13baab3439de85 022@40:44#8d54d340ba60e744 021@75:76#16fac13700619c1b
 12991	duckdb	041@26:28#2e13baab3439de85 022@40:44#8d54d340ba60e744 021@75:76#16fac13700619c1b
