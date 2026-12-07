@@ -70,7 +70,7 @@ def main() -> int:
     manifest: Path = Path(sys.argv[1] if len(sys.argv) > 1 else "Cargo.toml")
     text: str = manifest.read_text(encoding="utf-8")
     matches: list[str] = [match.group(2) for match in PIN.finditer(text)]
-    if len(matches) != text.count("sqlstack-io/sqlbabel.git"):
+    if len(matches) != text.count("sqlstack-io/sqlbabel"):
         raise SystemExit(f"{manifest} pins a SQLBabel crate in a form this script cannot move.")
     pinned: set[str] = set(matches)
     if len(pinned) != 1:
@@ -78,7 +78,7 @@ def main() -> int:
     version: str = newest_release()
     rev: str = tag_commit(version)
     current: tuple[int, ...] | None = release_version(next(iter(pinned)))
-    changed: bool = current is not None and current < version_key(version)
+    changed: bool = rev not in pinned and current is not None and current < version_key(version)
     if rev not in pinned and not changed:
         print(
             f"Cargo.toml pins an unreleased or newer SQLBabel commit; {version} would not move it."
