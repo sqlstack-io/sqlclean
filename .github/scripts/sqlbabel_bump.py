@@ -2,8 +2,9 @@
 
 The target is the newest `sqlbabel` version on PyPI, built from the tag `v<version>`, so the
 crates only follow a release whose Python package also exists. Writes `version=`, `rev=` and
-`changed=` lines to GITHUB_OUTPUT (or stdout) and leaves Cargo.toml untouched when it already
-pins that release. Cargo.lock is refreshed by the caller.
+`changed=` lines to GITHUB_OUTPUT (or stdout) and leaves Cargo.toml untouched unless the target is
+newer than the release it pins: a pin already current, or on an unreleased or newer commit, stays.
+Cargo.lock is refreshed by the caller.
 """
 
 from __future__ import annotations
@@ -29,6 +30,26 @@ def newest_release() -> str:
         return json.load(response)["info"]["version"]
 
 
+def release_version(rev: str) -> tuple[int, ...] | None:
+    """The version of the SQLBabel release tag `v<version>` that points at `rev`, if any."""
+    listing: str = subprocess.run(
+        ["git", "ls-remote", "--tags", REPOSITORY, "v*"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    for line in listing.splitlines():
+        commit, ref = line.split("\t")
+        tag: str = ref.removeprefix("refs/tags/v").removesuffix("^{}")
+        if commit == rev and re.fullmatch(r"\d+(\.\d+)*", tag):
+            return version_key(tag)
+    return None
+
+
+def version_key(version: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in version.split("."))
+
+
 def tag_commit(version: str) -> str:
     """The commit the release tag `v<version>` points at, peeled when the tag is annotated."""
     tag: str = f"refs/tags/v{version}"
@@ -48,12 +69,20 @@ def tag_commit(version: str) -> str:
 def main() -> int:
     manifest: Path = Path(sys.argv[1] if len(sys.argv) > 1 else "Cargo.toml")
     text: str = manifest.read_text(encoding="utf-8")
-    pinned: set[str] = {match.group(2) for match in PIN.finditer(text)}
+    matches: list[str] = [match.group(2) for match in PIN.finditer(text)]
+    if len(matches) != text.count("sqlstack-io/sqlbabel.git"):
+        raise SystemExit(f"{manifest} pins a SQLBabel crate in a form this script cannot move.")
+    pinned: set[str] = set(matches)
     if len(pinned) != 1:
         raise SystemExit(f"{manifest} must pin every SQLBabel crate to one rev; found {pinned}.")
     version: str = newest_release()
     rev: str = tag_commit(version)
-    changed: bool = rev not in pinned
+    current: tuple[int, ...] | None = release_version(next(iter(pinned)))
+    changed: bool = current is not None and current < version_key(version)
+    if rev not in pinned and not changed:
+        print(
+            f"Cargo.toml pins an unreleased or newer SQLBabel commit; {version} would not move it."
+        )
     if changed:
         manifest.write_text(PIN.sub(rf"\g<1>{rev}\g<3>", text), encoding="utf-8")
     lines: str = f"version={version}\nrev={rev}\nchanged={str(changed).lower()}\n"

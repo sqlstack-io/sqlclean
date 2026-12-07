@@ -60,7 +60,8 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.delivery-token.outputs.token }}
         run: |
-          number="$(gh pr list --head "${BRANCH}" --state open --json number --jq '.[0].number // empty')"
+          number="$(gh pr list --head "${BRANCH}" --state open --json number,isCrossRepository \
+            --jq '[.[] | select(.isCrossRepository | not)][0].number // empty')"
           echo "number=${number}" >> "${GITHUB_OUTPUT}"
           if [[ -n "${number}" ]]; then
             git checkout -B "${BRANCH}" "origin/${BRANCH}"
