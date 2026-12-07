@@ -233,8 +233,8 @@ pub(crate) fn corpus_changes(statements: &str, accepted: &str) -> Result<Vec<Str
     let found: Vec<String> = corpus_findings(&statements)?;
     let path: String = format!("{root}/{accepted}");
     // Accepting writes the found lines first, so the comparison below then finds no change.
-    std::env::var_os(ACCEPT_VARIABLE)
-        .map(|_| std::fs::write(&path, found.join("")))
+    (std::env::var(ACCEPT_VARIABLE).as_deref() == Ok("1"))
+        .then(|| std::fs::write(&path, found.join("")))
         .transpose()
         .map_err(|error| error.to_string())?;
     let accepted: String = std::fs::read_to_string(&path).map_err(|error| error.to_string())?;
