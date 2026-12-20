@@ -14,7 +14,7 @@ license = "Apache-2.0"
 publish = false
 repository = "https://github.com/sqlstack-io/sqlclean"
 # SQLBuild builds these crates as dependencies, so they must not require a newer toolchain than it.
-rust-version = "1.88"
+rust-version = "1.95"
 
 [workspace.dependencies]
 clap = { version = "4", features = ["derive"] }
