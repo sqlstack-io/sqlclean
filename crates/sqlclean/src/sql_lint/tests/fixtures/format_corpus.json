@@ -3984,8 +3984,8 @@
  },
  {
   "dialect": "snowflake",
-  "sql": "SELECT * FROM table AT (TIMESTAMP => '2024-07-24') UNPIVOT(a FOR b IN (c)) AS pivot_table",
-  "formatted": "SELECT *\nFROM table AT (TIMESTAMP => '2024-07-24') UNPIVOT(a FOR b IN (c)) AS pivot_table"
+  "sql": "SELECT * FROM \"table\" AT (TIMESTAMP => '2024-07-24') UNPIVOT(a FOR b IN (c)) AS pivot_table",
+  "formatted": "SELECT *\nFROM \"table\" AT (TIMESTAMP => '2024-07-24') UNPIVOT(a FOR b IN (c)) AS pivot_table"
  },
  {
   "dialect": "snowflake",

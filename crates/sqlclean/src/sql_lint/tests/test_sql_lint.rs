@@ -1371,7 +1371,7 @@ fn given_additional_rule_cases_when_linting_then_findings_and_fixes_match() -> R
         },
         test_types::AdditionalLintRuleTestCase {
             description: "joined relation contributes through an aggregate expression",
-            sql: "SELECT ARRAY_AGG(b.value) AS values FROM a LEFT JOIN b ON a.id = b.id",
+            sql: "SELECT ARRAY_AGG(b.value) AS \"values\" FROM a LEFT JOIN b ON a.id = b.id",
             rule: "SQLCLEAN032",
             expected_anchor: None,
             expected_replacement: None,
