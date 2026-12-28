@@ -34,13 +34,13 @@ sqlclean = { path = "crates/sqlclean" }
 sqlclean-lint = { path = "crates/sqlclean-lint", features = ["bigquery", "databricks", "duckdb", "postgres", "snowflake", "sqlite"] }
 sqlclean-rules = { path = "crates/sqlclean-rules" }
 # SQLBabel's formatter, and the tokens and trees it and the lint Rules read, which replace Polyglot.
-sqlbabel-fingerprint = { git = "https://github.com/sqlstack-io/sqlbabel.git", rev = "ac552b567004e423556883bf6616e4d7d32587bb", features = ["bigquery", "databricks", "duckdb", "postgres", "snowflake", "sqlite", "sqlserver"] }
-sqlbabel-format = { git = "https://github.com/sqlstack-io/sqlbabel.git", rev = "ac552b567004e423556883bf6616e4d7d32587bb", features = ["bigquery", "databricks", "duckdb", "postgres", "snowflake", "sqlserver"] }
-sqlbabel-parse = { git = "https://github.com/sqlstack-io/sqlbabel.git", rev = "ac552b567004e423556883bf6616e4d7d32587bb" }
-sqlbabel-semantics = { git = "https://github.com/sqlstack-io/sqlbabel.git", rev = "ac552b567004e423556883bf6616e4d7d32587bb" }
-sqlbabel-syntax = { git = "https://github.com/sqlstack-io/sqlbabel.git", rev = "ac552b567004e423556883bf6616e4d7d32587bb" }
-sqlbabel-tokenize = { git = "https://github.com/sqlstack-io/sqlbabel.git", rev = "ac552b567004e423556883bf6616e4d7d32587bb" }
-sqlbabel-syntax-sqlserver = { git = "https://github.com/sqlstack-io/sqlbabel.git", rev = "ac552b567004e423556883bf6616e4d7d32587bb" }
+sqlbabel-fingerprint = { git = "https://github.com/sqlstack-io/sqlbabel.git", rev = "3709442662096f614c56375f0fc98dfd6ae78b3f", features = ["bigquery", "databricks", "duckdb", "postgres", "snowflake", "sqlite", "sqlserver"] }
+sqlbabel-format = { git = "https://github.com/sqlstack-io/sqlbabel.git", rev = "3709442662096f614c56375f0fc98dfd6ae78b3f", features = ["bigquery", "databricks", "duckdb", "postgres", "snowflake", "sqlserver"] }
+sqlbabel-parse = { git = "https://github.com/sqlstack-io/sqlbabel.git", rev = "3709442662096f614c56375f0fc98dfd6ae78b3f" }
+sqlbabel-semantics = { git = "https://github.com/sqlstack-io/sqlbabel.git", rev = "3709442662096f614c56375f0fc98dfd6ae78b3f" }
+sqlbabel-syntax = { git = "https://github.com/sqlstack-io/sqlbabel.git", rev = "3709442662096f614c56375f0fc98dfd6ae78b3f" }
+sqlbabel-tokenize = { git = "https://github.com/sqlstack-io/sqlbabel.git", rev = "3709442662096f614c56375f0fc98dfd6ae78b3f" }
+sqlbabel-syntax-sqlserver = { git = "https://github.com/sqlstack-io/sqlbabel.git", rev = "3709442662096f614c56375f0fc98dfd6ae78b3f" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
