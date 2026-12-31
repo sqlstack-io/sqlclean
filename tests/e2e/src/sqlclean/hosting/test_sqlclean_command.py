@@ -694,6 +694,16 @@ def test_given_deeply_nested_calls_when_formatting_then_the_configured_depth_bou
             expected_files={"models/q.sql": "DECLARE @q date.quantity;\n"},
         ),
         RewriteTestCase(
+            description="format lays out a SQL Server typed XML column, keeping its collection's name",
+            config='dialect = "sqlserver"\n',
+            files={"models/q.sql": "create table t (x xml(DOCUMENT dbo.[Order Details]));\n"},
+            arguments=("format",),
+            expected_exit=0,
+            expected_files={
+                "models/q.sql": "CREATE TABLE t(x XML(DOCUMENT dbo.[Order Details]));\n"
+            },
+        ),
+        RewriteTestCase(
             description="a file of only comments keeps its final newline",
             config=DUCKDB,
             files={"models/q.sql": "-- only a comment\n"},
