@@ -678,6 +678,22 @@ def test_given_deeply_nested_calls_when_formatting_then_the_configured_depth_bou
             expected_files={"models/q.sql": "SELECT 1\n\nSELECT 2\n"},
         ),
         RewriteTestCase(
+            description="format keeps the case of a SQL Server XML collection named like a type",
+            config='dialect = "sqlserver"\n',
+            files={"models/q.sql": "DECLARE @x xml(date);\n"},
+            arguments=("format",),
+            expected_exit=0,
+            expected_files={"models/q.sql": "DECLARE @x XML(date);\n"},
+        ),
+        RewriteTestCase(
+            description="format keeps the case of a SQL Server type's schema named like a type",
+            config='dialect = "sqlserver"\n',
+            files={"models/q.sql": "DECLARE @q date.quantity;\n"},
+            arguments=("format",),
+            expected_exit=0,
+            expected_files={"models/q.sql": "DECLARE @q date.quantity;\n"},
+        ),
+        RewriteTestCase(
             description="a file of only comments keeps its final newline",
             config=DUCKDB,
             files={"models/q.sql": "-- only a comment\n"},
