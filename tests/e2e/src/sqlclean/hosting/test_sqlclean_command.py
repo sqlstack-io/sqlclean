@@ -688,7 +688,7 @@ def test_given_deeply_nested_calls_when_formatting_then_the_configured_depth_bou
         RewriteTestCase(
             description="format keeps the case of a SQL Server type's schema named like a type",
             config='dialect = "sqlserver"\n',
-            files={"models/q.sql": "DECLARE @q date.quantity;\n"},
+            files={"models/q.sql": "declare @q date.quantity;\n"},
             arguments=("format",),
             expected_exit=0,
             expected_files={"models/q.sql": "DECLARE @q date.quantity;\n"},
