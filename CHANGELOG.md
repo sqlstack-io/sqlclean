@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.38.0](https://github.com/sqlstack-io/sqlclean/compare/v0.37.0...v0.38.0) (2027-01-01)
+
+
+### Features
+
+* build the Rules on SQLBabel 0.178.0 ([#192](https://github.com/sqlstack-io/sqlclean/issues/192)) ([9760f82](https://github.com/sqlstack-io/sqlclean/commit/9760f823b2f1f91571a081f1850097bf4a1a1773))
+
 ## [0.37.0](https://github.com/sqlstack-io/sqlclean/compare/v0.36.0...v0.37.0) (2027-01-01)
 
 
